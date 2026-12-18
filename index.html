@@ -1,0 +1,956 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0f151e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GloryCue"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>GloryCue Mixer 1.5 · 最珍貴的禮物</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--bg:#090e15;--surface:#101720;--line:#25303d;--sub:#99aabe;--fg:#f0f5fc;--green:#55edbe;--gold:#ffc775;--side:clamp(315px,28vw,455px);--gap:14px;--type:23px}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+button,input{font:inherit;color:inherit}button{padding:0;border:none;background:none;border-radius:8px;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;transition:background .13s,color .13s}
+button:hover{background:#ffffff0c;color:white}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:-2px}button:disabled{opacity:.32;cursor:default}
+svg{width:19px;height:19px;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.75;vertical-align:middle}
+header,footer,.flex,.tools,.panelhead,.pill,.time,.brand,.minfo{display:flex;align-items:center}header,footer{flex:none;background:#0f151e;gap:18px;padding:0 2vw}header{height:66px;border-bottom:1px solid var(--line)}
+.brand{gap:9px;font-size:23px;letter-spacing:-.9px;font-weight:750}.brand svg{width:33px;height:36px;color:var(--green);stroke-width:2.6}.brand i{color:var(--green);font-style:normal}
+.title{font-size:17px;font-weight:600;letter-spacing:1px;padding-left:18px;border-left:1px solid #344052}.space{flex:1}.muted{color:var(--sub)}.mono,kbd,.time,.stat{font-family:'SFMono-Regular',Consolas,monospace;font-variant-numeric:tabular-nums}
+.pill{gap:7px;color:#b7c6d5;font-size:13px}.pill svg{width:16px}.time{gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:2px 4px;font-size:16px;letter-spacing:.7px}.time button{height:29px;width:26px;color:var(--sub)}.time svg{width:16px}.time.running{color:var(--green)}
+.tools{gap:5px;color:var(--sub)}.icon{width:34px;height:34px;flex:none}.tools .icon:hover,.soft:hover{background:#273444}
+nav{display:flex;margin:0 2vw;align-items:center;height:62px;flex:none;gap:6px;overflow-x:auto;scrollbar-width:none}nav button{height:35px;padding:0 clamp(9px,1.25vw,22px);color:#a5b4c7;gap:9px;font-size:15px;font-weight:550;flex:none;border:1px solid transparent}nav .mono{font-size:12px;letter-spacing:.5px;color:#71869e}nav .active{border-color:#316359;background:#12312f;color:var(--green)}nav .active .mono{color:inherit}nav .separator{margin:0 4px;width:1px;height:18px;background:var(--line)}
+main{display:grid;grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);gap:var(--gap);padding:0 2vw var(--gap);flex:1;min-height:0}
+.panel,.banner{border:1px solid var(--line);border-radius:14px;background:var(--surface);min-width:0;overflow:hidden}
+.banner{padding:18px 22px;min-height:126px;display:flex;gap:15px;align-items:center;border-color:#24554e;background:linear-gradient(108deg,#103831,#102423 85%);position:relative}
+#now:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--green)}
+.micbox{display:grid;place-items:center;width:62px;height:62px;flex:none;color:var(--green);background:#175144;border:1px solid #286a5b;border-radius:16px}.micbox svg{width:32px;height:32px}
+.eyebrow{font:600 13px/1.4 'SFMono-Regular',monospace;letter-spacing:1px;display:flex;align-items:center;gap:10px;color:#a1c6bd}
+.tag{background:var(--green);color:#092a23;letter-spacing:1.3px;font-size:12px;border-radius:5px;padding:2px 8px;font-weight:800}
+.big{font-size:clamp(24px,2.05vw,36px);font-weight:700;line-height:1.35;letter-spacing:.5px;display:flex;align-items:center;margin:5px 0 2px;gap:13px;flex-wrap:wrap}.big b{color:var(--green);font-weight:600}.big .mono{font-size:.7em}
+.copy{min-width:0;flex:1}.brief{font-size:14px;color:#b1cbc7;overflow-wrap:anywhere}
+#confirm{border:1px solid #36776a;color:var(--green);font-size:14px;padding:11px 14px;font-weight:600}#confirm:hover,#confirm.ok{background:#23594e}#confirm svg{width:17px}
+kbd{font-size:12px;padding:2px 5px;line-height:1.3;border-radius:4px;border:1px solid #ffffff29;color:inherit;opacity:.8}
+#next{background:linear-gradient(115deg,#30271b,#201e1b);border-color:#57452d;padding-left:20px;text-align:left;border-radius:14px;white-space:normal;justify-content:flex-start}
+#next:hover{border-color:var(--gold)}#next .eyebrow{color:var(--gold)}#next .big{font-size:clamp(19px,1.6vw,26px);gap:8px}#next .big b,#next svg{color:var(--gold)}#next .brief{color:#d6bf9c}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+#next .eyebrow .mono{font-size:12px;color:#c7af8c}.dot{display:inline-block;border-radius:50%;background:currentColor;width:7px;height:7px;flex:none}
+.panel{display:flex;flex-direction:column;min-height:0}.panelhead{height:54px;flex:none;padding:0 19px;gap:10px;border-bottom:1px solid var(--line);font-size:16px;font-weight:600}.panelhead>svg{color:var(--sub)}.panelhead small{font-weight:400;font-size:13px;color:var(--sub)}.panelhead .tools{font-size:14px;gap:3px}.vline{background:var(--line);height:17px;width:1px;margin:0 5px}
+#book{position:relative}#scroller{overflow:auto;min-height:0;flex:1;position:relative;scrollbar-color:#354456 transparent;scrollbar-width:thin;overscroll-behavior:contain}#script{padding:0 14px}
+.row{display:grid;width:100%;grid-template-columns:52px clamp(105px,10vw,170px) 1fr;gap:14px;text-align:left;align-items:baseline;padding:16px 17px;color:#d2deec;white-space:normal;line-height:1.55;border:1px solid transparent;border-radius:10px}
+.row .mono{font-size:13px;color:#768aa2;letter-spacing:.6px;display:flex;gap:7px;align-items:center;justify-content:flex-end}.role{font-size:calc(var(--type)*.76);font-weight:600;color:#c2cfe0;overflow-wrap:anywhere}
+.words{font-size:var(--type);overflow-wrap:anywhere;letter-spacing:.45px}
+.row small{font-size:clamp(13px,calc(var(--type)*.64),20px);color:#c6ab82;font-weight:400;display:block;margin:3px 0;letter-spacing:.15px}.row small:before{content:'△';font-size:12px;margin-right:7px}
+.row.before{color:#8293a8}.before .role,.before small{color:#8492a4}.row:hover{background:#1a2634}
+.row.current{background:linear-gradient(95deg,#163932,#122a2b);border-color:#28594e;box-shadow:inset 4px 0 var(--green);color:#f3fffa;padding-block:21px}.current .role,.current .mono{color:var(--green)}.current .mono:before{content:'▶';font-size:12px}.current .words{font-size:calc(var(--type)*1.23);font-weight:650}.current small{color:#dfc295}
+.after .role:after{content:'下一句';display:block;font-size:11px;color:var(--gold);font-weight:500;letter-spacing:1px}
+#locate{background:#1e3543;border:1px solid #426170;position:absolute;bottom:12px;left:50%;transform:translateX(-50%);padding:8px 16px;color:white;box-shadow:0 3px 15px #0006}
+aside{display:grid;grid-template-rows:minmax(0,1.55fr) minmax(0,1fr);gap:var(--gap);min-height:0}aside .panelhead{height:48px;padding:0 16px;font-size:15px}.scroll{overflow:auto;scrollbar-width:thin;scrollbar-color:#344254 transparent;min-height:0;flex:1}
+#miclist{padding:6px 11px}.minfo{gap:12px;padding:6px 10px;min-height:33px;color:#adbacc;border-radius:7px}.minfo .dot{color:#48596d}.minfo .mono{font-size:12px;letter-spacing:.6px;color:#8599ae}.minfo strong{font-size:15px;font-weight:550}.minfo em{font-style:normal;font-size:12px;color:#91a0b1}.minfo.go{background:#14342f}.go strong,.go .dot,.go em,.go .mono{color:var(--green)}.ready .dot,.ready em,.ready strong{color:var(--gold)}.go .dot{box-shadow:0 0 8px #51eeb977}
+.queue{display:flex;gap:13px;padding:10px 16px;align-items:center;text-align:left;width:100%;justify-content:flex-start;font-size:15px;border-radius:0;border-bottom:1px solid #202b38}.queue .mono{color:var(--sub);font-size:13px}.queue small{font-size:13px;color:var(--sub);display:block;margin-top:2px}.queue svg{width:15px;color:#75869d}.queue strong{font-weight:500}.queue:first-child .mono,.queue:first-child strong{color:var(--gold)}
+footer{min-height:78px;border-top:1px solid var(--line);justify-content:space-between;position:relative}.track{position:absolute;top:-2px;left:0;right:0;height:3px;background:#273342}.track div{height:100%;background:var(--green);transition:width .15s}.stat{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--sub)}.stat b{color:var(--fg);font-size:17px}
+#transport{gap:9px}.soft,.primary{padding:0 17px;height:44px;background:#1a2431;border:1px solid #2d3948;font-weight:550}.primary{background:var(--green);color:#06251f;border:none;min-width:146px;font-weight:700}.primary:hover{background:#8bfad9;color:#06251f}.primary kbd{border-color:#0c4c3d55}.skip{color:#b3c1d0;padding:9px;font-size:14px}.skip svg{width:16px}
+dialog{background:#121b27;border:1px solid #38495c;border-radius:16px;box-shadow:0 25px 100px #0009;color:var(--fg);padding:0;width:min(560px,94vw);max-height:86dvh}dialog::backdrop{background:#03070bbd;backdrop-filter:blur(4px)}.modalbody{padding:18px;overflow:auto;max-height:calc(86dvh - 60px)}.modalbody p{margin:0 0 13px;color:#b8c6d8;line-height:1.7;font-size:14px}.modalbody label,.hint{display:flex;align-items:center;gap:12px;margin:10px 0}.hint kbd{font-size:14px;text-align:center;min-width:75px;padding:5px;color:var(--green)}input{min-width:0;border:1px solid #364659;background:#0b121b;padding:10px 12px;border-radius:8px;width:100%}label input{width:92px;padding:7px 10px}.modalbody h3{color:var(--green);margin:16px 0 6px;font-size:16px}.modalbody .queue{padding-inline:5px}#results{margin-top:10px;max-height:47dvh;overflow:auto}.empty{padding:18px;color:var(--sub);font-size:14px}.phone{display:none}[hidden]{display:none!important}
+@media(min-width:1550px){:root{--gap:18px}.minfo{padding:11px 13px}.queue{padding-block:14px}.banner{min-height:145px}}
+@media(max-height:815px){:root{--gap:10px}header{height:54px}nav{height:50px}.banner{min-height:103px;padding:12px 17px}.panelhead{height:44px}footer{min-height:65px}.minfo{padding:5px 9px;min-height:32px}.queue{padding:8px 14px}.row{padding-block:12px}aside .panelhead{height:41px}}
+@media(max-width:1150px){:root{--side:290px}.micbox{display:none}.row{grid-template-columns:40px 95px 1fr;gap:11px;padding-inline:12px}.banner{gap:10px}#confirm{padding:9px}.hideMd,#confirm kbd,.skip span{display:none}.panelhead{padding:0 12px}.stat{font-size:12px}.soft,.primary{padding-inline:13px}.title{font-size:15px}header{gap:12px}nav button{gap:6px;padding:0 10px;font-size:14px}}
+@media(max-width:870px){:root{--side:36%;--gap:9px}.pill,.hideSm,.stat:last-child,aside{display:none}.phone{display:inline-flex}#book{grid-column:1/-1}.title{font-size:14px}.brand{font-size:19px}.brand svg{width:26px}.banner{min-height:102px;padding:11px 14px}.big{font-size:21px}.brief{font-size:13px}#next{padding-left:12px}#next .big{font-size:18px}#next>svg{display:none}.eyebrow{font-size:12px}.row{grid-template-columns:40px 100px 1fr}header{height:54px}nav{height:48px}footer{min-height:65px}#transport{gap:4px}}
+@media(max-width:620px){:root{--gap:8px}.title,.hideXs,.time button:last-child,#transport kbd,.stat{display:none}header{gap:5px;padding:0 10px;height:49px}.brand{font-size:18px;gap:5px}.time{font-size:13px;letter-spacing:0;padding:1px 7px 1px 0}.tools{gap:1px}.icon{width:30px}.tools svg{width:17px}main{grid-template-columns:1fr;grid-template-rows:auto auto minmax(0,1fr)}.banner{min-height:83px;padding:8px 12px}.big{margin:3px 0;gap:7px;font-size:19px}.brief{font-size:12px;line-height:1.3}.eyebrow{font-size:11px}.tag{font-size:10px}#confirm{font-size:13px;padding:8px;gap:3px}#next{min-height:45px;padding:9px 11px}#next .copy{display:flex;gap:8px;align-items:center}#next .big{font-size:15px;flex:none;gap:5px;margin:0}#next .eyebrow{font-size:0;gap:0}#next .eyebrow .mono{display:none}#next .brief{flex:1;min-width:0}.panelhead{font-size:15px;height:43px;gap:6px}.row{grid-template-columns:31px 1fr;gap:3px 10px;padding:9px 11px}.words{grid-column:2}.role{font-size:15px}.row .mono{font-size:11px}.current .mono:before{display:none}.row.current{padding-block:13px}.after .role:after{display:inline;margin-left:10px}#script{padding:0 6px}footer{justify-content:center;min-height:64px;padding-bottom:env(safe-area-inset-bottom)}.primary{min-width:105px}.soft{padding-inline:11px}.skip{padding:8px}.panelhead small{font-size:12px}nav{height:45px;gap:3px}nav button{font-size:13px;height:31px;padding:0 8px}}
+@media(max-height:520px){header{height:40px}nav{height:37px}.banner{min-height:65px;padding-block:5px}.micbox,.panelhead>small,.brief,.stat{display:none}.big{font-size:18px;margin:2px}footer{min-height:48px;justify-content:center}.soft,.primary{height:36px}.panelhead{height:33px}aside{grid-template-rows:1fr}aside .panel:last-child{display:none}.row.current{padding-block:5px}}
+:root{--blue:#80beff;--red:#ff938f;--purple:#c6a1ff}
+.brand sup{font:600 10px monospace;letter-spacing:0;color:#a9bbd1;background:#233041;border-radius:4px;padding:3px 5px}
+#speech,#demo{background:#1a2f4a;border:1px solid #33557d;color:#99ceff;padding:8px 12px;font-weight:600;font-size:14px}
+#speech:hover,#demo:hover{background:#264470}#speech.listening{color:#ffafa8;background:#48242a;border-color:#883e47}
+#voicebar{display:flex;align-items:center;gap:10px;padding:7px 16px;min-height:42px;background:#131f30;border-bottom:1px solid #243449;color:#acc7e2;font-size:13px}
+#voicebar strong{display:flex;align-items:center;gap:7px;color:var(--blue);flex:none}
+#voicebar.active{background:#102c2a;color:#ccf4e8}#voicebar.active strong{color:var(--green)}
+#voicebar.warn{background:#372920;color:#ffdaa2}#voicebar.warn strong{color:var(--gold)}
+#heard{min-width:0;overflow-wrap:anywhere;flex:1}
+#demo{background:#202c42;padding:4px 10px;gap:6px;font-size:13px;flex:none}
+#demo svg{width:13px;height:15px}.matched{color:var(--green)}.current .tail{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.2em;text-decoration-thickness:2px}
+#next.hot{border-color:#ffd37b;background:linear-gradient(112deg,#58401a,#35230f);box-shadow:inset 4px 0 var(--gold)}
+#next .eyebrow svg{width:16px;height:16px}
+.row .role{display:flex;align-items:flex-start;flex-wrap:wrap;column-gap:6px}
+.row .role svg{margin-top:4px;width:17px;height:18px;stroke-width:2.1}
+.row.before .role svg{color:#8497ad}.after .role{color:#ffd48d}.row .role:after{flex-basis:100%;padding-left:23px}
+.panelhead>i{color:var(--blue)}aside .panel:first-child .panelhead>i{color:var(--green)}aside .panel:last-child .panelhead>i{color:var(--purple)}
+#now.cut{--green:var(--red);border-color:#74333f;background:linear-gradient(110deg,#471f2a,#23191e)}
+#now.music{--green:var(--purple);border-color:#644685;background:linear-gradient(110deg,#332348,#201c2e)}
+#now.verify{--green:var(--gold);border-color:#725937;background:linear-gradient(110deg,#403019,#24211a)}
+#now .micbox,#now #confirm{background:color-mix(in srgb,var(--green) 9%,transparent);border-color:color-mix(in srgb,var(--green) 32%,transparent)}
+#now .eyebrow{color:color-mix(in srgb,var(--green) 55%,white)}#now .brief{color:#c9d6df}
+#now #confirm:hover,#now #confirm.ok{background:color-mix(in srgb,var(--green) 20%,transparent)}
+#now .tag{color:#111d26}
+.minfo{--tone:#8494a8;padding:4px 8px;gap:9px}
+.minfo.go{--tone:var(--green)}.minfo.ready{--tone:var(--gold)}.minfo.hold{--tone:var(--blue)}.minfo.off{--tone:var(--red)}.minfo.song{--tone:var(--purple)}
+.minfo>svg{color:var(--tone);width:16px;height:16px}.minfo em{padding:2px 8px;color:var(--tone);background:color-mix(in srgb,var(--tone) 10%,transparent);font-weight:600;border-radius:5px;white-space:nowrap}
+.minfo:not(.idle) strong{color:var(--tone)}
+.qicon{display:flex;border-radius:7px;align-items:center;justify-content:center;flex:none;width:28px;height:28px;color:var(--green);background:color-mix(in srgb,currentColor 11%,transparent)}.qicon svg{width:16px;color:inherit}
+.qicon.cut{color:var(--red)}.qicon.music{color:var(--purple)}.qicon.verify,.queue:first-child .qicon.open{color:var(--gold)}.qicon.hold{color:var(--blue)}
+.queue{gap:10px;padding-block:8px}
+nav button>svg{width:17px;opacity:.95}nav button{padding:0 clamp(8px,1.1vw,20px)}
+nav button:nth-child(2)>svg{color:#ffbf6c}nav button:nth-child(4)>svg{color:#eaaa8a}nav button:nth-child(5)>svg{color:#7fbaff}nav button:nth-child(6)>svg{color:#c6a1ff}nav button:nth-child(7)>svg{color:#ffc965}
+@media(max-width:1150px){.row .role{font-size:16px}.row .role svg{width:14px;height:16px}.row .role:after{padding-left:20px}.brand sup{display:none}nav button{gap:5px}.micbox{display:grid;width:38px;height:38px;border-radius:11px}.micbox svg{width:22px;height:22px}}
+@media(max-width:1000px){.micbox{display:none}.row .role{font-size:15px}.minfo{min-height:34px}.title{display:none}}
+@media(max-width:740px){#speech{padding:6px 8px;gap:5px;font-size:13px}.time{display:none}#voicebar{gap:6px;font-size:12px;padding:5px 9px;min-height:38px}#demo{font-size:12px;padding:4px 6px}#heard{line-height:1.4}#voicebar strong svg{width:15px}.role svg{margin-top:2px!important}.row .role:after{flex-basis:auto;padding-left:0}.row .role{align-items:center}nav button>svg{width:15px}.brand{font-size:17px}.brand svg{width:22px}#next .eyebrow svg{height:14px;width:14px}}
+@media(max-width:400px){#full{display:none}.row.current{padding-block:9px}.tools .icon{width:27px}#voicebar strong svg{display:none}}
+@media(max-height:520px){#voicebar{min-height:29px;padding-block:2px}.micbox{display:none}}
+:root{--gap:10px;--side:clamp(305px,27vw,455px)}
+header{height:55px}nav{height:49px}.banner{min-height:clamp(146px,17.5vh,200px);padding:15px clamp(16px,1.55vw,26px);gap:15px}
+.cuepair{grid-column:1/-1;display:grid;grid-template-columns:1.08fr 1fr;gap:var(--gap);min-width:0}
+#next{padding:15px 20px}.eyebrow,#next .eyebrow .mono{font-size:15px;letter-spacing:.5px}.tag{font-size:14px}.big,#next .big{font-size:clamp(26px,2.45vw,42px);line-height:1.22;gap:12px;margin:7px 0}.brief,#next .brief{font-size:clamp(15px,1.21vw,20px)}
+#next.urgent{background:linear-gradient(110deg,#bd2038,#9f1631 78%);border:1px solid #ff6272;box-shadow:inset 5px 0 #ff8991}
+#next.urgent.hot{background:linear-gradient(115deg,#db2b41,#b8102b);border-color:#ffafb7}
+#next.urgent .big,#next.urgent .big b,#next.urgent .eyebrow,#next.urgent svg,#next.urgent .brief,#next.urgent .eyebrow .mono{color:#fff}
+#next.urgent .eyebrow{font-weight:700}#next.urgent .brief{color:#ffe3e6}#next .big b{font-size:.78em}
+#next .big .mono,#action .mono{background:#0003;font-size:.58em;padding:4px 7px;border-radius:6px}
+#next.urgent .flag{color:#a40f25;background:#fff1ee;border-radius:5px;padding:1px 9px}
+svg.avatar{width:var(--av,32px);height:var(--av,32px);border-radius:50%;background:#182330;box-shadow:0 0 0 1.5px currentColor;stroke:none;overflow:hidden}
+.faces,.crowd{display:inline-flex;align-items:center;flex-shrink:0}.faces>svg.avatar+svg.avatar,.crowd .avatar+.avatar{margin-left:calc(var(--av,32px)*-.39)}
+.micbox,#next .portrait{display:flex;align-items:center;justify-content:center;width:auto;height:auto;min-width:0;--av:clamp(58px,5.2vw,85px);flex:none}
+#now .micbox{background:none;border:none}#now .micbox>svg,#next .portrait>svg{height:50px;width:50px}
+#next .portrait .avatar,#symbol .avatar{box-shadow:0 0 0 2px #ffffff8a,0 4px 10px #0013}
+.cuepair .faces:has(>.avatar+.avatar){--av:44px}
+.row{padding:7px 13px;grid-template-columns:42px clamp(143px,12vw,200px) minmax(0,1fr);gap:12px;line-height:1.36;align-items:center;--av:31px}
+.row.current{padding-block:11px;--av:36px}.row .role{display:flex;align-items:center;flex-wrap:nowrap;gap:10px;font-weight:650;line-height:1.24;font-size:clamp(15px,calc(var(--type)*.76),22px)}
+.row .role svg{margin:0!important}.row .words{line-height:1.4;letter-spacing:.1px}.row .words small{font-size:clamp(13px,calc(var(--type)*.60),17px);line-height:1.35;margin:1px 0 2px;color:#abb5c6}
+.row .role,.row .words .line{color:var(--who)}.row.before .role,.row.before .words .line{color:color-mix(in srgb,var(--who) 64%,#526071)}
+.row.current .words{font-size:calc(var(--type)*1.19)}.row.current .words small{color:#e6c69d}
+.row.current{background:linear-gradient(90deg,color-mix(in srgb,var(--who) 14%,#0f1924),#151e29);border-color:color-mix(in srgb,var(--who) 35%,transparent);box-shadow:inset 4px 0 var(--who)}.row.after .role:after{display:none}
+.row .mono{font-size:12px}.row .faces:has(>.avatar+.avatar){--av:26px}.row.after .mono{color:#ecbd71}.row.current .mono{color:var(--who)}
+.row.current .tail{text-decoration-color:#ffabb0}.row.current .matched{color:#72f7c7;background:#145646;border-radius:4px}
+#script{padding-inline:9px}.minfo{--av:23px;min-height:33px;padding-block:4px;font-size:14px;gap:10px}.minfo em{display:inline-flex;align-items:center;gap:5px}.minfo em svg{width:14px;height:14px}.minfo strong{font-size:14px!important;color:var(--who)!important}.minfo.ready{--tone:#ffafb6;background:#4c1c29}.minfo.ready em{background:#a41e33;color:#fff}
+.queue{--av:26px}.queue strong{color:var(--who)!important}.queue .faces:has(>.avatar+.avatar){--av:20px}.panelhead{height:45px}#voicebar{padding-block:4px;min-height:37px}
+footer{min-height:66px}
+@media(max-width:1180px){
+#confirm{padding:8px;font-size:13px}#confirm kbd{display:none}.row{grid-template-columns:35px 127px 1fr;gap:8px;padding-inline:10px}.row .role{font-size:15px;gap:7px}.row.current{--av:30px}.row .words{font-size:calc(var(--type)*.9)}.row.current .words{font-size:calc(var(--type)*1.07)}
+.banner,#next{padding:13px;gap:12px}.micbox,#next .portrait{--av:46px}.big,#next .big{font-size:24px;gap:7px}.banner{min-height:138px}.brief,#next .brief{font-size:14px}}
+@media(max-width:870px){.cuepair{grid-template-columns:1fr 1fr}.micbox,#next .portrait{--av:36px}.eyebrow,#next .eyebrow .mono{font-size:12px}.big,#next .big{font-size:21px}.tag{font-size:11px}#confirm{font-size:0;gap:0}.banner,#next{padding:12px;gap:9px}.banner{min-height:125px}.row{padding-block:6px}.row.current{padding-block:10px}.row .words{font-size:var(--type)}}
+@media(max-width:660px){
+main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.cuepair{grid-template-columns:1fr;gap:6px}.banner,#next{min-height:78px;padding:8px 12px;gap:10px}.big,#next .big{font-size:20px;margin:2px 0;flex-wrap:wrap}.brief,#next .brief{font-size:12px}#next .copy{display:block}#next .eyebrow{font-size:12px;gap:7px}#next .eyebrow .mono{display:inline;font-size:11px}#next>svg{display:inline}#confirm{font-size:12px;gap:4px}.micbox,#next .portrait{--av:39px}.cuepair .faces:has(>.avatar+.avatar){--av:28px}
+.row,.row.current{grid-template-columns:32px minmax(0,1fr);gap:1px 8px;padding:6px 8px;--av:24px}.row.current{padding-block:8px}.row .role{grid-column:2;font-size:14px}.row .mono{grid-row:1;grid-column:1;font-size:11px}.row .words{grid-column:2}.row .words small{font-size:12px}.row .words{font-size:calc(var(--type)*.94)}.row .role svg.avatar{width:var(--av);height:var(--av)}.row .words .line{line-height:1.34}.row .faces{position:absolute;left:11px;top:10px}.row{position:relative}.row .mono{grid-row:2;align-self:start;margin-top:11px;justify-content:center}.row .faces:has(>.avatar+.avatar){--av:16px;left:6px}.panelhead{height:38px}nav{height:42px}header{height:48px}#script{padding-inline:5px}
+}
+@media(max-height:700px) and (min-width:661px){.banner,#next{min-height:112px;padding-block:8px}.big,#next .big{font-size:23px;margin:4px 0}.brief,#next .brief{font-size:14px}header{height:46px}nav{height:43px}footer{min-height:54px}.panelhead{height:37px}}
+@media(max-height:520px){.cuepair{grid-template-columns:1fr 1fr}.banner,#next{min-height:62px;padding-block:4px}.big,#next .big{font-size:16px}.micbox,#next .portrait,.brief,#next .brief{display:none}.eyebrow,#next .eyebrow .mono{font-size:11px}#voicebar{min-height:28px;padding-block:1px}header{height:36px}nav{height:35px}footer{min-height:45px}.row,.row.current{padding-block:4px}}
+
+.row .role svg.avatar{width:var(--av);height:var(--av)}.row .role .faces>svg.avatar+svg.avatar,.row .role .crowd .avatar+.avatar{margin-left:calc(var(--av,32px)*-.39)!important}
+:root{--gap:9px}
+#mix{margin:0 2vw var(--gap);flex:none;min-width:0;border:1px solid #2b394a;background:#111a24;border-radius:13px;padding:0 9px 8px;overflow:hidden}
+#mixHead{display:flex;align-items:center;gap:10px;height:41px;padding:0 4px;font-weight:600;white-space:nowrap}
+#mixHead>svg{color:#a9bbd5}#mixHead small{color:#8ea1b7;font-size:12px;font-weight:500}
+#mixHead #tot{font-size:16px;color:var(--green);font-family:monospace}#mixHead .summary{font-size:13px;color:var(--green);background:#15382f;padding:2px 9px;border-radius:5px}
+#mixHead button{height:28px;font-size:13px;font-weight:500;border:1px solid #324255;color:#bdcee3;background:#192533;padding:0 10px}
+#mixHead button:hover,#mixHead button[aria-pressed=true]{background:#234859;color:white}
+#mixHead #mixInfo{width:23px;height:23px;border-radius:50%;padding:0;font:bold 14px Georgia}
+#mixHead button svg{width:14px}#mixHead #changed{color:#eec173}
+#strips{display:grid;grid-template-columns:repeat(var(--keys),minmax(45px,1fr));gap:4px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#47576b #0b121b;padding:2px 1px 4px}
+#strips.limited{grid-template-columns:repeat(var(--keys),minmax(71px,1fr))}
+.strip{position:relative;display:flex;flex-direction:column;border:1px solid #354255;box-shadow:0 2px 0 #05090e,inset 0 1px 0 #384557;background:linear-gradient(#263141,#1a222e);border-radius:6px;gap:0;padding:5px 2px 4px;min-width:0;color:#aebed2;--av:clamp(24px,2vw,34px);transition:none}
+.strip.lit{background:linear-gradient(#194e43,#103932);border-color:#36836b;box-shadow:0 2px 0 #05090e,inset 0 1px 0 #34735f;color:#f2fff8}
+.strip .meter{width:70%;height:3px;background:#0e151f;border-radius:4px}
+.strip.lit .meter{background:#6affc1;box-shadow:0 0 7px #32f4b891}
+.strip .cap{font:550 11px/1.2 'SF Mono',monospace;margin:5px 0;letter-spacing:-.4px}
+.strip .keyName{font-size:13px;font-weight:600;line-height:1.09;display:flex;align-items:center;justify-content:center;min-height:2.4em;margin:4px 0 3px;white-space:normal;word-break:normal}
+.strip .avatar{opacity:.72;filter:saturate(.45)}
+.strip .crowd{--av:19px}
+.strip.lit .avatar,.strip:hover .avatar{filter:none;opacity:1}
+.strip .keyLed{width:100%;display:block;line-height:20px;font:bold 11px/20px monospace;letter-spacing:.6px;border-radius:4px;color:#91a2b7;background:#101824;box-shadow:inset 0 1px 2px #0007}
+.strip.lit .keyLed{background:#56efad;color:#073328;box-shadow:0 0 8px #57f3a832,inset 0 -2px 0 #29a570}
+.strip.talk{border-color:#efffff;box-shadow:inset 0 0 0 1px white,0 0 4px #d7fff6}
+.strip.coming{border-color:#ff5569;box-shadow:inset 0 0 0 1px #ff5569;background:linear-gradient(#802236,#42182a)}
+.strip.coming .meter{background:#ff9aa4;box-shadow:0 0 7px #ff526e}
+.strip.adjust:after{content:'';position:absolute;top:2px;right:2px;border:4px solid transparent;border-top-color:#ffd77d;border-right-color:#ffd77d}
+.strip:hover{border-color:#e2efff;color:white}.strip:disabled{opacity:.72}
+#mixHead,.strip{user-select:none}
+.banner,#next{min-height:106px;padding:12px 18px;gap:13px}.big,#next .big{font-size:clamp(22px,2vw,34px);margin:4px 0;gap:10px}.micbox,#next .portrait{--av:clamp(44px,4vw,70px)}
+.eyebrow,#next .eyebrow .mono{font-size:13px}.brief,#next .brief{font-size:15px}
+.row{padding-block:5px}.row.current{padding-block:9px}.row .words small{margin:0}
+#now.manualoff{background:#372518;border-color:#976638;--green:#ffbd67}
+#book{min-height:0}
+aside{grid-template-rows:minmax(0,1.45fr) minmax(0,1fr)}
+@media(max-width:1250px){#strips{grid-template-columns:repeat(var(--keys),minmax(43px,1fr));gap:3px}.strip .keyName{font-size:12px}.strip .cap{font-size:10px}.strip .keyLed{line-height:18px}#mixHead .narrowHide{display:none}}
+@media(max-width:1100px){.banner,#next{padding:10px 12px;gap:9px}.brief,#next .brief{font-size:13px}#mixHead{gap:7px}.strip .keyName{font-size:13px}#mixHead .moreHide{display:none}#strips{grid-template-columns:repeat(var(--keys),minmax(49px,1fr))}}
+@media(max-height:810px){header{height:46px}nav{height:42px}#mixHead{height:34px}.strip{--av:22px;padding-block:4px}.strip .keyName{font-size:12px;margin:2px 0}.strip .cap{font-size:10px;margin:3px 0 4px}.strip .keyLed{line-height:17px}#mix{padding-bottom:4px}.banner,#next{min-height:91px;padding-block:8px}.big,#next .big{font-size:22px;margin:2px 0}.brief,#next .brief{font-size:13px}footer{min-height:57px}.panelhead,aside .panelhead{height:38px}.row,.row.current{padding-block:5px}}
+@media(max-width:870px){.banner,#next{padding:8px 10px;gap:8px}.big,#next .big{font-size:20px}.micbox,#next .portrait{--av:34px}#mixHead .smHide{display:none}.strip .cap{font-size:11px}#strips{grid-template-columns:repeat(var(--keys),minmax(52px,1fr))}}
+@media(max-width:660px){:root{--gap:6px}#mixHead{gap:5px;font-size:13px;height:35px;padding:0 1px}#mix{padding:0 5px 4px}#mixHead .summary{padding:1px 6px;font-size:12px}#mixHead button{font-size:11px;padding:0 6px;height:24px}#mixHead #mixInfo{width:20px;height:20px}#mixHead>svg,#mixHead .xsHide,#mixHead #changed{display:none}#strips,#strips.limited{grid-template-columns:repeat(var(--keys),minmax(48px,1fr));gap:3px}.strip{--av:22px;padding:4px 2px 3px}.strip .cap{font-size:10px;margin:3px 0}.strip .keyName{margin:3px 0;font-size:12px}.strip .keyLed{line-height:17px}.banner,#next{min-height:66px;padding:6px 9px}.big,#next .big{font-size:18px;margin:1px 0}.brief,#next .brief{font-size:11px}.eyebrow,#next .eyebrow .mono{font-size:11px}.row.current{padding-block:6px}.panelhead{height:36px}}
+@media(max-height:620px){#mixHead{height:29px}.strip .cap,.strip .avatar,.strip .crowd{display:none}.strip .keyName{margin:2px 0}.banner,#next{min-height:53px;padding-block:4px}.micbox,#next .portrait,.brief,#next .brief{display:none}.big,#next .big{font-size:17px}.eyebrow{font-size:11px}header{height:38px}nav{height:35px}.panelhead{height:32px}footer{min-height:46px}}
+@media(max-height:480px){body{overflow-y:auto;min-height:510px}#voicebar{display:none}.cuepair{grid-template-columns:1fr 1fr}.banner,#next{min-height:46px}#mixHead{height:27px}}
+@media(min-width:1024px) and (max-width:1339px){
+#strips:not(.limited){grid-template-columns:repeat(var(--keys),minmax(0,1fr));gap:3px}
+#strips:not(.limited) .strip{padding-inline:1px}
+#strips:not(.limited) .strip .keyName{font-size:clamp(11px,1vw,13px);white-space:nowrap}
+#strips:not(.limited) .strip .cap{font-size:10px}
+}
+@media(min-width:1024px) and (max-width:1120px){
+#strips:not(.limited){gap:2px}
+#strips:not(.limited) .strip{padding-inline:0;--av:22px}
+#strips:not(.limited) .strip .keyName{font-size:10.8px}
+#strips:not(.limited) .strip .cap{font-size:9px}
+}
+@media(max-width:1023px){#mixHead .smHide{display:none}#mixHead #filterMix:before{content:"↔";font-weight:600;margin-right:-4px}#strips.limited{grid-template-columns:repeat(var(--keys),minmax(47px,1fr))}}
+#strips.limited .strip .keyName{font-size:13px}
+#mix .strip .crowd{height:var(--av);--av:22px;justify-content:center;align-items:center}
+#mix .strip .crowd .avatar{width:16px;height:16px}
+#mix .strip .crowd .avatar+.avatar{margin-left:-8px}
+#mix .strip .keyLed{margin-top:auto}
+
+#now.nomicrophone,#next.nomicrophone{background:linear-gradient(110deg,#22364d,#172330);border-color:#425873;--green:#bcdbff}
+#next.nomicrophone .big b,#next.nomicrophone .brief,#next.nomicrophone .eyebrow,#next.nomicrophone .eyebrow .mono{color:#bcdbff}
+#strips .strip .keyName{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;font-size:clamp(13px,1vw,17px);line-height:1.12;min-height:2.25em;white-space:nowrap}
+#strips .strip .keyName small{font-size:11px;opacity:.84;font-weight:500}
+#strips .strip .cap{font-size:12px}
+#strips .strip .keyLed{font-size:13px}
+#strips .strip .meter{width:57%}
+#strips{gap:6px}
+#form label>span:first-of-type{max-width:56%;font-size:14px}
+#form label input{flex-shrink:0}
+#form label>svg{--av:27px}
+@media(min-width:1024px) and (min-height:780px){#strips .strip{--av:31px}}
+@media(max-width:1180px){#strips{gap:4px}#strips .strip .keyName small{font-size:10px}#strips .strip .keyName{font-size:12px}}
+@media(max-width:1023px){#strips,#strips.limited{grid-template-columns:repeat(var(--keys),minmax(65px,1fr))}}
+@media(max-height:620px){#strips .strip .keyName small{display:none}}
+#strips .strip.coming:not(.lit) .keyLed{background:#d73146;color:#fff;font:700 12px/20px system-ui}#strips .strip.coming:not(.lit) .avatar{filter:none;opacity:1}
+#strips .strip.coming:not(.lit) .keyName{color:#fff}
+#strips .strip.coming:not(.lit) .cap{color:#ffdde3}
+#strips .strip.coming:not(.lit){background:#4a1928}
+#next:not(.urgent){background:linear-gradient(110deg,#192638,#121b29);border-color:#34475f;box-shadow:none}
+#next:not(.urgent) .eyebrow,#next:not(.urgent) .big b,#next:not(.urgent) .brief,#next:not(.urgent) .eyebrow .mono,#next:not(.urgent)>svg{color:#aec3dc}
+#now.cut{--green:#bdd1e7;background:#192638;border-color:#40516a}
+#strips .strip.release{box-shadow:inset 0 0 0 1px #ff6678;border-color:#ff6678;background:#5e1625;color:#fff}
+#strips .strip.release .keyLed{background:#e03e52;font:700 12px/20px system-ui;color:white}
+.strip.release .avatar{opacity:1;filter:none}.strip.release .meter{background:#ff8290}
+#next .signal{display:flex;align-items:center;gap:9px;font-size:clamp(15px,1.4vw,24px);line-height:1.35}
+#next .signal+.signal{margin-top:7px}
+#next .signal b{background:white;color:#9f1631;border-radius:5px;text-align:center;min-width:5.2em;padding:3px 6px;font-size:.78em}
+#next.urgent .big span{overflow-wrap:anywhere;min-width:0}
+#next.urgent .big{font-size:clamp(17px,1.85vw,32px)}
+@media(max-width:700px){#next.urgent .big{font-size:17px}#next .signal+.signal{margin-top:3px}}
+aside{grid-template-rows:1fr}
+#upcoming{grid-column:1/-1;display:flex;gap:20px;align-items:center;padding:12px 21px;min-height:105px;border:1px solid #37495f;border-radius:12px;background:#172231;--av:52px;--ink:#b4c9e2;--txt:#c5d5e5;transition:background .15s}
+#upcoming.green{background:linear-gradient(105deg,#075d48,#084436);border-color:#2dde9b;--ink:#86ffca;--txt:#d6fff1}
+#upcoming.red{background:linear-gradient(105deg,#b01b37,#83162b);border-color:#ff7184;--ink:#fff1ec;--txt:#ffe4e9}
+#upcoming.both{border-color:#8198ad;background:#14202e}
+.when,.targetCue{flex:none;display:flex;flex-direction:column;gap:5px;align-items:flex-start}
+.when{min-width:110px;border-right:1px solid #ffffff30;padding-right:18px}
+.when b,.targetCue{font-size:15px;color:var(--txt);font-weight:600}
+.when span{font-size:clamp(19px,1.6vw,28px);font-weight:700;letter-spacing:.5px;color:var(--ink)}
+.targetCue{align-items:flex-end}.targetCue span{font-size:14px}
+.cueBody,.op,.perform,.perform b{display:flex;align-items:center;gap:16px}.cueBody{flex:1;min-width:0}
+.op{flex:1;min-width:0}.cueText{min-width:0}
+.perform{font-size:clamp(22px,2.2vw,38px);line-height:1.24;gap:13px;flex-wrap:wrap;row-gap:2px}.perform strong{overflow-wrap:anywhere}
+.perform b{font-size:.86em;gap:6px;color:var(--ink)}.perform svg{width:1em;height:1em;stroke-width:2}
+.timing{font-size:clamp(15px,1.22vw,21px);color:var(--txt);margin-top:4px;line-height:1.35;overflow-wrap:anywhere}
+#upcoming.both .op{border-radius:7px;padding:8px 13px;--av:35px}
+.op.out{--emph:#ffabb3}.op.in{--emph:#72f7ba}
+.both .out{background:#8e192e}.both .in{background:#0b5c43}.both .op{--ink:white;--txt:#fff}.both .perform{font-size:21px}.both .timing{font-size:14px}
+#upcoming .faces:has(>.avatar+.avatar){--av:37px}
+#confirm{font-size:13px;padding:5px 10px;gap:5px}#confirm svg{height:15px;width:15px}
+#strips .strip.coming:not(.lit){background:linear-gradient(#154638,#14312e);border-color:#6fffbd;box-shadow:inset 0 0 0 1px #4befae}
+#strips .strip.coming:not(.lit) .keyLed{background:#123b2c;border:1px solid #53f3b1;color:#90ffd2;line-height:18px}
+#strips .strip.coming:not(.lit) .cap{color:#b3ffdc}
+#strips .strip.coming:not(.lit) .meter{background:#6fffb5;box-shadow:0 0 6px #71ffbe66}
+#strips .strip.release{background:linear-gradient(#741329,#411422);border-color:#ff8294}
+#strips .strip.release.talk{box-shadow:inset 0 0 0 1.5px white}
+.minfo.incoming{--tone:#73ffc4;background:#153e32}
+.minfo.incoming em{background:#135340;color:#a0fbd3}
+.row.current .tail{text-decoration-color:var(--who)}
+#miclist .minfo{min-height:40px}
+@media(max-width:1100px){#upcoming{gap:13px;padding:11px 14px;--av:43px}.when{min-width:87px;padding-right:11px}.both .faces{display:none}.both .perform{font-size:18px;gap:8px}.both .timing{font-size:13px}.cueBody,.op{gap:10px}}
+@media(max-height:800px){#upcoming{min-height:88px;padding-block:8px}#miclist .minfo{min-height:34px}}
+@media(max-width:870px){.targetCue{display:none}#upcoming .faces:has(>.avatar+.avatar){--av:28px}.when span{font-size:17px}.when b{font-size:13px}#confirm kbd{display:none}#confirm{font-size:0;gap:0;padding:6px}}
+@media(max-width:650px){#upcoming{padding:8px 10px;gap:10px;--av:30px;min-height:82px}.when{min-width:59px;padding-right:6px}.when span{font-size:14px}.when b{font-size:12px}.perform{font-size:18px;gap:6px}.timing{font-size:12px;margin-top:3px}.op{gap:8px}.both .cueBody{flex-direction:column;gap:4px;align-items:stretch}#upcoming.both .op{padding:4px 8px}.both .perform{font-size:15px}.both .timing{font-size:11px}.when span{max-width:72px}#upcoming .faces:has(>.avatar+.avatar){--av:21px}.panelhead{padding-inline:8px}#confirm{padding:3px}}
+@media(max-height:520px){#upcoming{min-height:51px;padding-block:4px}#upcoming .faces{display:none}.timing{font-size:11px}.perform{font-size:16px}}
+
+#upcoming.rest .perform b{color:var(--emph)}
+#upcoming.rest .cueBody:has(.op+.op) .faces{display:none}
+#upcoming .op.in b{color:#8effd2}
+#upcoming .op.out b{color:#ffe1e6}
+#upcoming.rest .op.out b{color:#ffabb3}
+button{touch-action:manipulation}
+body{padding-top:env(safe-area-inset-top);padding-right:env(safe-area-inset-right);padding-left:env(safe-area-inset-left)}
+footer{padding-bottom:env(safe-area-inset-bottom)}
+#strips .strip.pairLeft{border-top-right-radius:2px;border-bottom-right-radius:2px}
+#strips .strip.pairRight{border-top-left-radius:2px;border-bottom-left-radius:2px}
+#strips .strip.pairLeft::before,#strips .strip.pairRight::before{content:"";height:26px;width:3px;position:absolute;top:42%;border-radius:3px;background:var(--pair);opacity:.9}
+#strips .strip.pairLeft::before{right:-1px}
+#strips .strip.pairRight::before{left:-1px}
+@media(max-width:1023px) and (min-width:750px){
+ #strips,#strips.limited{grid-template-columns:repeat(var(--keys),minmax(0,1fr));gap:3px}
+ #strips .strip .keyName,#strips.limited .strip .keyName{font-size:12px}
+ #strips .strip .keyName small{font-size:10px}
+ #strips .strip{--av:25px;padding-inline:0}
+ #strips .strip .cap{font-size:10px}
+ #strips .strip .keyLed{font-size:11px}
+}
+@media(max-width:749px) and (min-height:540px){
+ #strips,#strips.limited{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ #strips .strip .keyName,#strips.limited .strip .keyName{font-size:clamp(10px,2.95vw,14px);min-height:0;margin:3px 0 4px;line-height:1.1}
+ #strips .strip .keyName small,#strips .meter{display:none}
+ #strips .strip{--av:21px;min-height:52px;padding:3px 0 2px}
+ #strips .strip .cap{display:none}
+ #strips .strip .cap.setCH{display:block;font-size:10px;line-height:11px;margin:2px 0}
+ #strips .strip:has(.setCH) .avatar{display:none}
+ #strips .strip .keyLed,#strips .strip.coming:not(.lit) .keyLed,#strips .strip.release .keyLed{width:94%;font-size:10px;line-height:14px;height:16px}
+ #strips .strip.pairLeft::before,#strips .strip.pairRight::before{height:13px;top:12%}
+ #mixHead .smHide,#mixHead .xsHide,#mixHead #changed{display:none}
+ #mixHead{gap:4px}
+ #mix{padding-inline:4px}
+ #strips.limited{display:flex;flex-wrap:wrap}#strips.limited .strip{flex:1 0 calc(14.2857% - 4px)}
+ #strips.limited .strip.pairLeft{break-after:avoid}
+}
+@media(max-height:539px) and (orientation:landscape){
+ body{min-height:0;overflow:hidden}#strips,#strips.limited{grid-template-columns:repeat(var(--keys),minmax(0,1fr));gap:2px}
+ #strips .strip{padding:1px 0;min-height:34px}
+ #strips .strip .meter,#strips .strip .keyName small,#strips .strip .cap,.strip .avatar,.strip:before{display:none}
+ #strips .strip .keyName,#strips.limited .strip .keyName{font-size:clamp(9px,1.3vw,12px);min-height:15px;margin:1px}
+ #strips .strip .keyLed,#strips .strip.release .keyLed,#strips .strip.coming:not(.lit) .keyLed{font-size:10px;line-height:14px;height:16px}
+ #mixHead{height:26px;font-size:12px}#mixHead button{height:22px}
+ #mixHead .smHide,#mixHead #changed,header .title,#voicebar,.targetCue,.vline{display:none}
+ header{height:34px}nav{height:33px}nav button{font-size:12px;height:29px;padding-inline:6px}
+ #mix{padding:0 6px;margin-bottom:3px}#upcoming{min-height:40px;padding:3px 9px}
+ #upcoming .when{flex-direction:column;gap:0;min-width:70px}#upcoming .when b{font-size:10px}#upcoming .when span{font-size:13px}
+ .panelhead{height:28px}footer{min-height:36px}.soft,.primary{height:32px}
+ .row,.row.current{padding-block:4px}.row .words,.row.current .words{font-size:16px}#scroller .row .words small{font-size:11px}
+ :root{--gap:4px}
+}
+@media(max-height:410px) and (orientation:landscape){.panelhead{display:none}#mixHead{display:none}.row .words small{display:none}}
+@media(max-width:370px){#strips .strip .keyName,#strips.limited .strip .keyName{font-size:9px}#mixHead #mixInfo{display:none}#mixHead button{padding-inline:4px}.panelhead small{display:none}}
+@media(pointer:coarse){.soft,.primary,.skip{min-width:44px}.time button{width:30px}#forward{min-width:94px}#transport kbd{display:none}#transport .skip span{display:none}}
+@media(max-width:480px){#book .panelhead{white-space:nowrap;gap:4px}#book .panelhead #scene{display:none}#book .panelhead .tools{margin-left:auto}}
+@media(pointer:coarse){#confirm kbd{display:none}}
+</style></head>
+<body>
+<header><div class="brand"><i data-i="wave"></i><span>Glory<i>Cue</i></span><sup>MIXER 1.5</sup></div><div class="title">最珍貴的禮物</div><div class="space"></div>
+<button id="speech" title="開啟語音跟讀或停止（V）"></button><div class="time"><button id="timer" title="開始 / 暫停計時"></button><span id="clock">00:00:00</span><button id="zero" title="計時歸零" data-i="reset"></button></div>
+<div class="tools"><button class="icon" id="keys" data-i="keys" title="操作說明與快捷鍵（?）"></button><button id="full" class="icon" data-i="full" title="全螢幕（F）"></button><button id="setup" class="icon" data-i="settings" title="角色與麥克風設定"></button></div></header>
+<nav aria-label="切換場次"></nav>
+<section id="mix" aria-label="演員開麥提示">
+<div id="mixHead"><i data-i="settings" class="smHide"></i><span id="mixAct"></span>開麥<span class="summary"><b id="tot"></b> ON</span><button id="mixInfo" title="開麥規則與全劇台詞段數">i</button><small class="smHide">固定配對 · 獨立控制</small><span class="space"></span><small id="changed"></small><small class="moreHide">綠色開麥　紅色收麥　白框發言</small><small class="smHide">只作提示</small><button id="filterMix" title="切換全部角色或本幕角色">只看本幕</button><button id="autoMix" title="取消本幕手動調整，還原劇本建議"><i data-i="reset" class="xsHide"></i>本幕重設</button></div>
+<div id="strips"></div></section>
+<main><section id="upcoming" aria-label="接下來的麥克風操作" aria-live="polite"></section><section class="panel" id="book"><div class="panelhead"><i data-i="book" class="hideXs"></i>劇本跟讀<small id="scene"></small><div class="space"></div><div class="tools"><button id="confirm"></button>
+<button class="icon" id="find" data-i="search" title="搜尋台詞、角色或 Cue 編號（/）"></button><button class="icon" id="home" data-i="target" title="回到目前台詞（C）"></button><span class="vline"></span><button class="icon" id="smaller" title="縮小字級">A−</button><button class="icon" id="larger" title="放大字級">A+</button><button class="icon phone" data-i="mic" id="showMics" title="本幕麥克風"></button>
+</div></div><div id="voicebar"><strong><i data-i="wave"></i><span id="vs"></span></strong><span id="heard"></span><button id="demo" title="使用模擬辨識文字，不收音"><i data-i="play"></i>跳句示範</button></div><div id="scroller"><div id="script"></div></div><button hidden id="locate">回到目前台詞</button></section>
+<aside>
+<section class="panel"><div class="panelhead"><i data-i="mic"></i>本幕角色<div class="space"></div><small>依按鍵排序</small><button class="icon" data-i="settings" id="mapping" title="編輯配麥"></button></div><div class="scroll" id="miclist"></div></section>
+</aside></main>
+<footer><div class="track"><div id="progress"></div></div><div class="stat" id="count"></div>
+<div id="transport" class="flex"><button class="skip" id="prevC" title="上一個 Cue（←）"><i data-i="prev"></i><span>上一 Cue</span></button><button class="soft" id="prev" title="上一句（↑）"><i data-i="up"></i>上一句</button>
+<button class="primary" id="forward" title="下一句（空白鍵或 ↓）"><i data-i="down"></i>下一句<kbd>Space</kbd></button><button class="skip" id="nextC" title="下一個 Cue（→）"><span>下一 Cue</span><i data-i="next"></i></button></div>
+<div class="stat" id="position"></div></footer>
+<dialog id="modal"><div class="panelhead"><span id="modalTitle"></span><div class="space"></div><button id="close" class="icon" data-i="x" title="關閉"></button></div><div class="modalbody" id="body"></div></dialog>
+<script>
+'use strict';
+const D=[{"a": 0, "i": 3, "r": "動畫旁白", "t": "在遙遠的國度裡，國王為即將到來的聖誕節，精心準備一場最盛大、最歡樂的聖誕宴會！ 消息一傳開，整個國家都沸騰起來，因為這一次，所有的百姓都受邀參加！", "d": "", "n": "旁白為錄音，確認播放聲音，現場人聲麥保持靜音", "kind": "play", "more": false}, {"a": 0, "i": 5, "r": "動畫旁白", "t": "不過，這可不是一場普通的宴會。想要參加宴會的人，都必須準備一份出於內心真誠與憐憫的禮物。", "d": "", "n": "旁白為錄音，確認播放聲音，現場人聲麥保持靜音", "kind": "play", "more": true}, {"a": 0, "i": 6, "r": "動畫旁白", "t": "國王將從所有的禮物中，選出那最合適的禮物，並要給予那位獻禮的人最高的榮譽，就是在宴會上，坐在國王的右邊！", "d": "", "n": "旁白為錄音，確認播放聲音，現場人聲麥保持靜音", "kind": "play", "more": true}, {"a": 0, "i": 7, "r": "動畫旁白", "t": "這一場盛大的聖誕宴會，即將開始……", "d": "", "n": "旁白為錄音，確認播放聲音，現場人聲麥保持靜音", "kind": "play", "more": true}, {"a": 1, "i": 18, "r": "服飾店老闆", "t": "「 哇！是皇家聖誕宴會耶！」", "d": "🔺 燈亮 △ 村民們歡呼、熱鬧的四處奔走市集，討論要買什麼禮物去參加宴會。 「廣場聲」 （興奮）", "n": "燈亮、廣場聲起", "kind": "mic", "more": false}, {"a": 1, "i": 19, "r": "火柴徒弟B", "t": "「 我 一定要準備最棒的禮物！」", "d": "（激動）", "n": "", "kind": "mic", "more": false}, {"a": 1, "i": 20, "r": "飾品店老闆", "t": "「 誒 誒 誒，聽說 王子 也會來參加！」", "d": "（八卦）", "n": "", "kind": "mic", "more": false}, {"a": 1, "i": 24, "r": "皇家宴會", "t": "聽號角伴隨 歌聲多響亮", "d": "歡樂音樂響起，全村一起跳舞 《皇家宴會》", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": false}, {"a": 1, "i": 25, "r": "皇家宴會", "t": "看皇家宴會 即將要登場", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 26, "r": "皇家宴會", "t": "眾禮之中是誰 閃耀光芒", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 27, "r": "皇家宴會", "t": "什麼是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 29, "r": "皇家宴會", "t": "上選布料 精挑細選材質", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 30, "r": "皇家宴會", "t": "一針一線 縫出頂級價值", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 31, "r": "皇家宴會", "t": "獨特的縫線 華美如琴弦", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 32, "r": "皇家宴會", "t": "王要穿上的根本是一首詩", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 34, "r": "皇家宴會", "t": "鞋匠工藝 不是說說而已", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 35, "r": "皇家宴會", "t": "尊貴的鞋 獻給尊貴君主", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 36, "r": "皇家宴會", "t": "他的每一步 都走出態度", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 37, "r": "皇家宴會", "t": "絕對是比不上的最好禮物", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 39, "r": "皇家宴會", "t": "禮物有千百種 最重要是什麼", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 40, "r": "皇家宴會", "t": "聽號角伴隨 歌聲多響亮", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 41, "r": "皇家宴會", "t": "看皇家宴會 即將要登場", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 42, "r": "皇家宴會", "t": "眾禮之中是誰 閃耀光芒", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 43, "r": "皇家宴會", "t": "什麼是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 46, "r": "男老闆", "t": "來唷！全村最大的市集，就在這裡", "d": "間奏「旁白待確認」", "n": "《皇家宴會》間奏，旁白待確認", "kind": "mic", "more": false}, {"a": 1, "i": 47, "r": "女老闆", "t": "挑挑看，選選看，這裡什麼都有！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 1, "i": 49, "r": "皇家宴會", "t": "環遊世界 收集寶石翡翠", "d": "間奏喊話結束，接續演唱", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": false}, {"a": 1, "i": 50, "r": "皇家宴會", "t": "紅色藍色 全都要價不斐", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 51, "r": "皇家宴會", "t": "萬中選一的 襯托王高貴", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 52, "r": "皇家宴會", "t": "日月星辰都敗在它腳前", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 54, "r": "皇家宴會", "t": "穿上禮服 還要加上舞步", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 55, "r": "皇家宴會", "t": "每個細節 絕對不能馬虎", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 56, "r": "皇家宴會", "t": "優雅的應對 用微笑妝點", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 57, "r": "皇家宴會", "t": "最後會是誰坐在王的右邊", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 59, "r": "皇家宴會", "t": "禮物有千百種 最重要是什麼", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 60, "r": "皇家宴會", "t": "聽號角伴隨 歌聲多響亮", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 61, "r": "皇家宴會", "t": "看皇家宴會 即將要登場", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 62, "r": "皇家宴會", "t": "眾禮之中是誰 閃耀光芒", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 63, "r": "皇家宴會", "t": "什麼是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 65, "r": "皇家宴會", "t": "聽號角伴隨 歌聲多響亮", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 66, "r": "皇家宴會", "t": "看皇家宴會 即將要登場", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 67, "r": "皇家宴會", "t": "眾禮之中是誰 閃耀光芒", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 68, "r": "皇家宴會", "t": "什麼是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 1, "i": 71, "r": "本幕結束", "t": "燈暗", "d": "", "n": "確認上一句尾音結束，再收本幕人聲麥", "kind": "end", "more": false}, {"a": 2, "i": 84, "r": "珍珍", "t": "媽～你說 我是不是全村最漂亮的女孩？", "d": "＊ 燈效-舞台燈微暗、聚光燈在珍珍、珍媽與小敏 嬌氣地擺POSE", "n": "聚光燈亮", "kind": "mic", "more": false}, {"a": 2, "i": 85, "r": "珍媽", "t": "當然啦！今晚一定會有許多的貴族，看上我們家珍珍！", "d": "得意地撥頭髮", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 85, "r": "珍媽", "t": "才不像那個小敏......", "d": "斜眼看跟屁蟲小敏", "n": "", "kind": "mic", "more": true}, {"a": 2, "i": 88, "r": "珍珍", "t": "疑！小敏勒，小敏、小～～～～敏", "d": "珍珍驕傲的撥髮轉身，發現小敏不見", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 89, "r": "珍媽", "t": "小敏， 快 跟 上", "d": "（咬牙切齒的說）", "n": "小敏接話，珍珍在台留麥", "kind": "mic", "more": false}, {"a": 2, "i": 91, "r": "小敏", "t": "ㄜ，好的，阿姨", "d": "（嚇到，轉頭看向聲音來源）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 93, "r": "珍珍", "t": "對了媽媽，我們家今年要準備什麼禮物？", "d": "珍媽＆珍珍，氣勢高昂的抬頭向前走上舞台，小敏遠遠的跟在後頭 （好奇）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 94, "r": "珍媽", "t": "珍珍，我跟你說。 今年我可是準備了一條 來自遙遠東方的 高級布料！", "d": "（神秘一笑）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 94, "r": "珍媽", "t": "全世界僅此一條，獨一無二的唷！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 2, "i": 95, "r": "珍珍", "t": "哇！聽起來也太厲害了吧，我們一定會成為全場的焦點！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 95, "r": "珍珍", "t": "誒，有一個市集耶！我們趕快去逛街", "d": "珍珍轉向市集", "n": "", "kind": "mic", "more": true}, {"a": 2, "i": 100, "r": "火柴徒弟B", "t": "「小敏 小敏，感謝你昨天救了我家的貓」", "d": "拉著媽媽的手走向攤位 「市集吵雜音」 (羿銘)跑向小敏", "n": "羿銘｜市集吵雜音", "kind": "mic", "more": false}, {"a": 2, "i": 102, "r": "小敏", "t": "「能夠幫到你真的是太好了」", "d": "看向學徒B", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 104, "r": "小敏", "t": "「你看，那裡～～～好多東西喔！」", "d": "帶著學徒B逛市集", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 105, "r": "飾品店老闆", "t": "「小敏」", "d": "(渝雅) 遠遠的看到小敏", "n": "渝雅", "kind": "mic", "more": false}, {"a": 2, "i": 106, "r": "小敏", "t": "「哈囉」", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 107, "r": "飾品店老闆", "t": "上次謝謝你，還好有你幫忙， 要不然這麼重的東西我一個人哪搬的動", "d": "拉著小敏的手", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 108, "r": "小敏", "t": "還好啦～～可以幫你分擔一點重量，真的是太好了。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 108, "r": "小敏", "t": "走 走 走，你們看看這些東西，好漂亮喔", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 2, "i": 110, "r": "市集路人", "t": "「小敏，聽說國王要舉辦聖誕宴會，你會去嗎？」", "d": "小敏帶著朋友們走向其他攤位 (欣玫) 跑向小敏", "n": "欣玫", "kind": "mic", "more": false}, {"a": 2, "i": 111, "r": "小敏", "t": "「聖誕宴會，聽起好棒喔！ 我也想參加！」", "d": "（羨慕）（對觀眾）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 113, "r": "珍媽", "t": "「妳啊，想參加宴會啊？哈哈， 可笑」", "d": "珍媽和珍珍聽到小敏說要去宴會，兩人走向前 （口氣輕視）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 114, "r": "珍珍", "t": "「小敏，妳要去參加啊？那有什麼禮物可以送啊？」", "d": "（捂嘴偷笑）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 114, "r": "珍珍", "t": "「送這雙破鞋子嗎？哼！」", "d": "珍珍掃描小敏", "n": "", "kind": "mic", "more": true}, {"a": 2, "i": 116, "r": "小敏", "t": "「可是…國王說，最重要的不是禮物的價值，而是愛和憐憫！」", "d": "（氣勢偏弱）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 117, "r": "珍媽", "t": "「那你倒是準備了什麼 「愛的 禮物」呢？」", "d": "（雙手叉腰走向小敏）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 118, "r": "小敏", "t": "「我………」", "d": "（抓抓頭）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 119, "r": "珍媽", "t": "「妳根本沒東西可送，還想去參加宴會？實在太天真了！」", "d": "（大笑）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 120, "r": "珍珍", "t": "「太天真了」", "d": "（在小敏身旁指指點點）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 122, "r": "老先生", "t": "「請問一下……你們說的宴會，我也可以參加嗎？」", "d": "一個破舊的身影緩緩走上舞台，聲音顫抖 （顫抖）", "n": "老先生上台", "kind": "mic", "more": false}, {"a": 2, "i": 124, "r": "珍媽", "t": "「哎呀！髒死了！」", "d": "珍媽往聲音來源一看，露出嫌棄的表情，向後退一步 （皺眉）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 125, "r": "珍珍", "t": "「臭臭臭臭臭！」", "d": "（捂鼻子輕輕說）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 126, "r": "珍媽", "t": "「你這個又臭又髒的人，你趕快走吧！！」", "d": "（捏住鼻子）說", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 127, "r": "老先生", "t": "「可是，國王說，他邀請所有百姓都來參加宴會……我也可以去吧？」", "d": "（期待地問）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 128, "r": "珍媽", "t": "「哎呀，皇家宴會可不是給你這樣的人去 的地方！」 「快走開， 走 」", "d": "（冷笑）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 130, "r": "老先生", "t": "「好吧....哎...這個冬天……還真是非常的冷啊……」", "d": "（發抖）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 132, "r": "小敏", "t": "「等一下，老先生」", "d": "小敏看着離去的老先生 （輕聲）", "n": "", "kind": "mic", "more": false, "post": "老先生轉身看向小敏 △小敏猶豫了一下，慢慢脫下自己的圍巾，跑去圍在老先生身上"}, {"a": 2, "i": 133, "r": "小敏", "t": "「這個……給你……」", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 134, "r": "老先生", "t": "「這個，給我的，你確定嗎？」", "d": "驚訝地摸摸圍巾", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 135, "r": "珍珍", "t": "小敏！這條不是你媽媽留給你的破圍巾， 你怎麼還送人家啊！很丟臉耶", "d": "（驚訝）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 136, "r": "小敏", "t": "「至少……他現在比我需要這條圍巾……」", "d": "（小聲）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 137, "r": "老先生", "t": "「謝謝妳……」", "d": "（感動）", "n": "", "kind": "mic", "more": false}, {"a": 2, "i": 139, "r": "珍媽", "t": "小 敏(壓抑怒氣) 妳別在這浪費時間了！ 跟 上（咬牙說）", "d": "「暗場」 （不耐煩）", "n": "燈暗後還有這句！等「跟上」尾音再收珍媽", "kind": "mic", "more": false}, {"a": 2, "i": 139, "r": "本幕結束", "t": "珍媽「跟上」尾音結束", "d": "", "n": "確認上一句尾音結束，再收本幕人聲麥", "kind": "end", "more": false}, {"a": 3, "i": 151, "r": "學徒B", "t": "吼，這把椅子倒底還要做多久", "d": "燈亮 「敲木頭聲（做椅子）」", "n": "敲木頭聲", "kind": "mic", "more": false}, {"a": 3, "i": 152, "r": "學徒A", "t": "為什麼是師傅要送的禮物，辛苦的卻是我們啊", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 153, "r": "學徒B", "t": "對啊，這個椅背要雕花、椅腳要打磨 連椅子底下都要擦亮！超龜毛", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 154, "r": "學徒A", "t": "是說，那師父負責什麼？", "d": "（口氣揶揄）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 155, "r": "學徒B", "t": "誰知道 他把責任都丟給我們，人也不知道消失去哪裡", "d": "(看向學徒A)", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 156, "r": "學徒A", "t": "好啊，功勞就都給他就好了！", "d": "（生氣起身、丟布，走去拿木材的路上）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 156, "r": "學徒A", "t": "欸，木材（看著木材） 木材不夠了，只剩下兩根（轉向學徒B，對視）", "d": "（走到木材堆前要拿木材，發現木材不夠了）", "n": "", "kind": "mic", "more": true}, {"a": 3, "i": 158, "r": "學徒B", "t": "什麼！真的假的啦（原地說話） 阿其他的木材勒！（跑向木材堆）", "d": "（聽到以後不敢置信）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 160, "r": "學徒A", "t": "怎麼會這樣，木材不夠了", "d": "木匠先生此時快樂的來到工廠，想確認椅子的製作進度，卻發現徒弟們聚在木材堆窸窸窣窣的，以為他們在偷懶，就拿起紙扇悄悄地走向他們。", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 161, "r": "學徒B", "t": "慘了，被師父知道就完蛋了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 162, "r": "學徒A", "t": "材料不夠要怎麼做椅子啊......", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 165, "r": "木匠先生", "t": "你們兩個在幹麻？！打混啊", "d": "木匠先生拿起紙扇，用力的打向徒弟 △學徒A、B被打到的反應", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 166, "r": "學徒A", "t": "不是啦！師父 木材不夠了，怎麼辦....", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 167, "r": "木匠先生", "t": "木材不夠？ 別慌！我剛好剛從霍格華茲進修回來，有學到一點東西", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 167, "r": "木匠先生", "t": "來露兩手給你們看看", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 3, "i": 168, "r": "學徒B", "t": "霍格華茲？你是說這個", "d": "", "n": "", "kind": "mic", "more": false, "post": "奇異博士的動作 音效"}, {"a": 3, "i": 169, "r": "木匠先生", "t": "不是，是這個", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 169, "r": "木匠先生", "t": "來，不緊張，我來 Come some music", "d": "去去，武器走的動作 音效", "n": "", "kind": "mic", "more": true, "post": "音效：She so bad「音效」"}, {"a": 3, "i": 170, "r": "木匠先生", "t": "哈！變出來了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 172, "r": "學徒A", "t": "不是，師父東西勒？ 你變去哪裡？", "d": "學徒A、B看看眼前、身後，什麼都沒有", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 173, "r": "木匠先生", "t": "來，我需要感應一下「音效」", "d": "", "n": "", "kind": "mic", "more": false, "post": "一邊感應、一邊靠近學徒B"}, {"a": 3, "i": 174, "r": "木匠先生", "t": "有了，在這裡！ 你蹲下", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 174, "r": "木匠先生", "t": "找到了", "d": "學徒B蹲下", "n": "", "kind": "mic", "more": true, "post": "師父把手伸進學徒B的頭髮裡，拿出竹籤 △ 師父一臉驕傲地拿著竹籤走向舞台中央"}, {"a": 3, "i": 175, "r": "學徒A", "t": "師.....師父 這是竹籤噎", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 176, "r": "學徒B", "t": "這.....這能做什麼？ 我們需要的是木材！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 177, "r": "木匠先生", "t": "這能....這能拿來剃牙 別緊張，我們還有一個木材 這次一定可以", "d": "（措手不及，馬上裝鎮定）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 179, "r": "木匠先生", "t": "照慣例，來一起感應音效", "d": "音效：She so bad", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 181, "r": "學徒A", "t": "師父，變出來了！", "d": "有東西從師父的背上長出來", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 182, "r": "木匠先生", "t": "在哪裡？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 183, "r": "學徒A", "t": "在 在你的背上", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 185, "r": "學徒A", "t": "這....這是樹枝噎.....", "d": "學徒A伸手把背上的東西拿出來", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 186, "r": "學徒B", "t": "天啊，不是竹籤就是樹枝！ 我們需要的是「木材」！！！！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 188, "r": "小敏", "t": "木匠先生，我是小敏，我來買木材囉！", "d": "背景音樂 5 SE：敲門聲 （小敏敲門）", "n": "第一次敲門就預開", "kind": "mic", "more": false}, {"a": 3, "i": 189, "r": "學徒A", "t": "買木材？！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 190, "r": "學徒B", "t": "木材？！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 192, "r": "木匠先生", "t": "你們！！！！ 快找木材！", "d": "學徒 A、B 看下地板的牙籤、樹枝，不知所措 （看向學徒、命令他們）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 193, "r": "學徒A＋學徒B", "t": "大家請我們我們找木材！！！", "d": "（緊張地下台）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 196, "r": "小敏", "t": "木匠先生！你在家嗎？我要買木材！", "d": "音效：緊張音樂 音效 二十秒後（叩門聲）音效", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 197, "r": "木匠先生", "t": "我在～等我一下喔～", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 197, "r": "木匠先生", "t": "你們兩個混吃等死的還不給我快點！", "d": "（轉頭怒罵學徒）", "n": "", "kind": "mic", "more": true}, {"a": 3, "i": 198, "r": "學徒A＋學徒B", "t": "可以請你幫我拿一下木材嗎！", "d": "（跟觀眾互動）", "n": "學徒 A、B 在觀眾席互動，兩支麥一起開", "kind": "check", "more": false}, {"a": 3, "i": 200, "r": "學徒A", "t": "師父我們回來了", "d": "學徒 A、B 抱著木材上台", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 201, "r": "木匠先生", "t": "嗯...這批木頭不錯，還行還行，你們拿去後面整理吧。", "d": "（審視這批木頭）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 202, "r": "學徒B", "t": "謝謝大家救了我們～～～～", "d": "", "n": "學徒放完木材，確認下台再收麥", "kind": "mic", "more": false}, {"a": 3, "i": 204, "r": "小敏", "t": "木匠先生，外面好冷喔，你趕快幫我開門！", "d": "學徒們放完木材，迅速下台", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 205, "r": "木匠先生", "t": "啊，差點忘記他在外面等！ 開門音效", "d": "（走去開門）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 206, "r": "小敏", "t": "你在做什麼，也太久才來開門了吧！", "d": "（抱著雙臂，兩人一起走像台中央）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 207, "r": "木匠先生", "t": "抱歉，剛剛出了點小意外啦...", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 208, "r": "木匠先生", "t": "來！木材都在那邊，自己挑，老熟人我就不介紹了啊。", "d": "手指向木材堆", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 210, "r": "小敏", "t": "好，好，好", "d": "木匠先生 摸摸做到一半的椅子，細細的檢查 （走向木材堆）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 212, "r": "木匠先生", "t": "噢，這椅子真是漂亮", "d": "小敏拿起木材堆細細端詳，並放進旁邊的木桶。 △木匠先生越看越覺得滿意，自言自語的", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 213, "r": "小敏", "t": "欸，你在做什麼啊？", "d": "小敏看向木匠先生，並好奇地走過去", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 214, "r": "木匠先生", "t": "哈哈！我最近正在打造一把最舒適的椅子，要當作禮物送給國王！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 215, "r": "小敏", "t": "哇塞～這個紋路是手工雕刻的嗎？", "d": "（細細端詳椅子的雕刻）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 216, "r": "木匠先生", "t": "這可是我親手打造的！（聖經的描述？）", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 216, "r": "木匠先生", "t": "我要讓國王一坐下去，就能感受到前所未有的舒～適～感～", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 3, "i": 218, "r": "小敏", "t": "好羨慕你喔，有這麼好的手藝！可以做一張椅子送給國王", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 220, "r": "小敏", "t": "唉 …哪像我啊， 我也想去宴會啊， 可是，我不知道該送國王什麼禮物。", "d": "小敏低頭看看自己", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 221, "r": "木匠先生", "t": "那你覺得國王他最想收到什麼樣的禮物？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 222, "r": "小敏", "t": "應該是最昂貴的東西吧？（頓一下） 我跟你說喔，阿姨送了昂貴的皇家布料耶！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 223, "r": "木匠先生", "t": "皇家布料？！那我不就輸定了，我這把椅子可沒有鑲金邊欸！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 224, "r": "小敏", "t": "才不會哩！你的手藝這麼好，國王一定很喜歡。", "d": "（小跑去安慰木匠先生）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 225, "r": "木匠先生", "t": "恩................所以國王不是在乎禮物的價值啊，而是你的心意。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 226, "r": "小敏", "t": "心 意？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 227, "r": "木匠先生", "t": "好啦，如果國王不接受我的心意的話，這把椅子就送給你了。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 228, "r": "小敏", "t": "送 給 我？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 229, "r": "木匠先生", "t": "帥吧？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 230, "r": "小敏", "t": "好啊！這樣我還可以拿來當木材燒……", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 231, "r": "木匠先生", "t": "拿來當木材燒會不會太浪費？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 232, "r": "小敏", "t": "唉，不知道該送什麼禮物，給國王……", "d": "（看著椅子，喃喃自語的說）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 233, "r": "木匠先生", "t": "小敏啊，（打斷小敏的沉思） 你還記不記得以前我生病的時候，是誰來照顧我的？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 234, "r": "小敏", "t": "你生病的時候？是我欸！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 235, "r": "木匠先生", "t": "還有上次我工具掉到水裡面的時候，是誰跟我一起撿起來的？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 236, "r": "小敏", "t": "我記得！我記得！ 那天水很冰。，我還差一點掉進去。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 237, "r": "木匠先生", "t": "那你剛說的這些，也能算是一種禮物吧？", "d": "（慈祥的看看小敏）", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 238, "r": "小敏", "t": "這......算是嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 240, "r": "木匠先生", "t": "好啦，我一直沒有好好謝謝你。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 240, "r": "木匠先生", "t": "不然我陪你一起去市集挑一個送給國王的禮物，怎麼樣？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 3, "i": 242, "r": "小敏", "t": "好啊！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 243, "r": "木匠先生", "t": "Let’s GO!", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 3, "i": 244, "r": "本幕結束", "t": "燈暗 轉場影片", "d": "", "n": "確認上一句尾音結束，再收本幕人聲麥", "kind": "end", "more": false}, {"a": 4, "i": 256, "r": "攤販闆娘", "t": "來喔！來喔！甲涼誒～～一罐10元 一罐10元 這位帥哥，要不要來一瓶", "d": "市集老闆＆老闆娘，從台下出場（手拿要賣的東西） 廣場音效（換一個）", "n": "從台下出場", "kind": "mic", "more": false}, {"a": 4, "i": 258, "r": "木匠先生", "t": "小敏啊！你想好要送給國王什麼禮物了沒？", "d": "木匠先生和小敏慢慢走出舞台 （突然嚴肅，拍了一下手）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 259, "r": "小敏", "t": "國王要的是發自內心、真誠與憐憫的禮物……可是啊……", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 260, "r": "木匠先生", "t": "沒有可是！這裡可是全鎮最大的市集！", "d": "（連忙揮手打斷）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 260, "r": "木匠先生", "t": "你在這邊一定找得到送給國王的禮物，我們來看一下有什麼東西！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 262, "r": "攤販闆娘", "t": "欸！小妹妹啊！來啦～來啦 我看你好像在找什麼東西捏吼～", "d": "攤販闆娘與老闆熱情地推著小車跳出來（穿著皮克敏服裝） （親切招呼）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 262, "r": "攤販闆娘", "t": "我跟你說，不管你在找什麼啦，你想要的", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 263, "r": "攤販老闆＋攤販闆娘", "t": "我們都有啦！", "d": "（合唱喊）", "n": "兩人齊喊，確認雙麥都開啟", "kind": "mic", "more": false}, {"a": 4, "i": 264, "r": "攤販闆娘", "t": "啊你沒想到的——", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 265, "r": "攤販老闆＋攤販闆娘", "t": "我們也有啦！", "d": "（再次合唱喊）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 266, "r": "木匠先生", "t": "兩位剛才口氣不小嘛！「什麼都有」嘛？ 那小敏，你來出題目電電他們！", "d": "（無奈地扶額）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 267, "r": "攤販老闆", "t": "小敏！你名字也有敏喔！！！我們名字都有敏耶！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 268, "r": "小敏", "t": "真的嗎？你是什麼敏", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 269, "r": "攤販闆娘", "t": "我......，（拿出皮克敏頭套） 皮！克！敏！", "d": "（眼睛一亮，拍手）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 271, "r": "小敏", "t": "你....你是皮克敏 那......你是什麼敏？", "d": "(攤販闆娘拉起外套，頭上有一朵花，轉身打香菇) ＊皮克敏音樂、背景 打蘑菇音效", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 272, "r": "攤販老闆", "t": "我啊，我皮膚過敏啦 ＊老闆抓抓癢", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 273, "r": "木匠先生", "t": "什麼皮克敏！皮膚過敏 我看你們是 皮！在！癢！ 欠打", "d": "（看了一眼，傻眼）", "n": "", "kind": "mic", "more": false, "post": "木匠先生拿起紙扇，作勢攻擊攤販闆娘與老闆"}, {"a": 4, "i": 274, "r": "攤販老闆", "t": "不要打臉，我靠臉吃飯的", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 275, "r": "小敏", "t": "誒！！！！！！！！木匠先生，冷靜 冷靜 冷靜", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 276, "r": "攤販老闆", "t": "誒！君子動口不動手耶！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 278, "r": "木匠先生", "t": "兩個瘋子 小敏，這樣也不是辦法 你先說說想找什麼樣的禮物？", "d": "攤販闆娘與老闆，作勢逃走，直接換場 （無奈）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 279, "r": "小敏", "t": "我想要送國王一個……溫暖的禮物啦！", "d": "（思考一下，溫柔地說）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 280, "r": "攤販闆娘", "t": "噢～溫暖哦！找我們就對了啦！最溫暖的拿出來！", "d": "（衝出來吆喝）", "n": "攤販折返，重新開麥", "kind": "mic", "more": false}, {"a": 4, "i": 281, "r": "攤販老闆", "t": "來來來 不管你是要打皮克敏", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 281, "r": "攤販闆娘", "t": "動作靈活（打菇姿勢）", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 281, "r": "攤販老闆", "t": "不管你是........ 不管你是........ 不管你是........", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 281, "r": "攤販老闆", "t": "最近聽說南港有一個牧師，騎腳踏車去爬武嶺 就是吃了我們這個", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 283, "r": "攤販闆娘", "t": "藥酒", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 284, "r": "小敏", "t": "那，他騎上去了嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 285, "r": "攤販老闆＋攤販闆娘", "t": "沒有", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 286, "r": "攤販老闆", "t": "就是因為他吃的不夠多，才沒爬上去 但是，多吃一點就爬上去了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 287, "r": "攤販闆娘", "t": "沒錯", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 288, "r": "攤販老闆", "t": "所以阿，我們這個藥酒就是「敏」啊仔ㄟ力氣，吼力傳便便", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 290, "r": "小敏", "t": "好像不錯噎，請問這個怎麼賣？", "d": "明天的氣力，保利達B 音效 （貌似被說服）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 291, "r": "攤販闆娘", "t": "恩......你的身分證先拿出來 我們檢查一下身分證", "d": "（從頭到尾打量，發現可能為滿18）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 293, "r": "攤販闆娘", "t": "誒....... 做白工啦！未滿18 攤販老闆，瞄了小敏一眼，揮手趕走他", "d": "＊投小敏身分證（重點未滿18不能買酒） （檢查身分證）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 294, "r": "攤販老闆", "t": "走了！不賣", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 296, "r": "小敏", "t": "唉……這麼大的市集，怎麼就是買不到可以送給國王的禮物啦……", "d": "兩人離開 （嘆氣，垂頭喪氣）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 297, "r": "木匠先生", "t": "小敏，沒關係，我們再找找看，一定有適合國王的禮物。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 299, "r": "小敏", "t": "木匠先生，你看，那裡有一個人，他看起來……好像很冷捏？", "d": "(小敏走著走著，突然注意到舞台角落) （停下腳步，指著遠處）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 300, "r": "木匠先生", "t": "小敏，拜託一下，你都自顧不暇了，你可不可以先想想你要送國王什麼禮物啊？", "d": "（著急）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 301, "r": "小敏", "t": "可是……他都在發抖捏，好像真的很冷的樣子……", "d": "（眼神充滿憐憫）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 302, "r": "小敏", "t": "哈！我決定了！我要買手套！", "d": "（突然靈光一閃，拍手喊）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 303, "r": "木匠先生", "t": "手套？ 沒問題，我知道有哪裡在賣，走，去看一下", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 305, "r": "木匠先生", "t": "在那裡，快去看看", "d": "(攤販老闆與闆娘把攤位推往前)", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 306, "r": "攤販闆娘", "t": "兩位需要手套嗎？ 剛好，我們是手套專賣店 不論你是要拳擊手套（ 老闆表演）", "d": "(招攬客人)", "n": "攤位上前，確認兩支攤販麥已開", "kind": "mic", "more": false}, {"a": 4, "i": 306, "r": "攤販闆娘", "t": "棒球手套（ 老闆表演） 或者是隔熱手套（ 老闆表演） 我們都有", "d": "", "n": "攤位上前，確認兩支攤販麥已開", "kind": "mic", "more": true}, {"a": 4, "i": 306, "r": "攤販闆娘", "t": "來 來 來，挑挑看選選看喔！ 這裡的櫃子，喜歡！就拿", "d": "", "n": "攤位上前，確認兩支攤販麥已開", "kind": "mic", "more": true}, {"a": 4, "i": 307, "r": "木匠先生", "t": "這個....？自己拿？", "d": "（看看板子，疑惑的問）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 309, "r": "攤販闆娘", "t": "對啊！", "d": "攤販老闆堅定地點頭 （堅定地說）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 310, "r": "木匠先生", "t": "你說，這面牆，喜歡的自己拿？ 是要怎麼自己拿啊？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 310, "r": "木匠先生", "t": "是要變魔術變出一個東西出來是不是", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 311, "r": "攤販老闆", "t": "不是啊，剛剛講的很清楚了啊 喜歡就自己拿，中文聽不懂是不是？", "d": "（遇到奧客的口氣）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 312, "r": "攤販闆娘", "t": "對啊，自己拿！", "d": "（堅定地說）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 313, "r": "攤販老闆", "t": "不然台語的，自己拿", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 314, "r": "小敏", "t": "木....木匠先生，我想買那個手套 可是，你看我.....這裡面使有兩塊錢", "d": "（拉拉木匠先生）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 315, "r": "木匠先生", "t": "小敏我跟你說，這不是錢的問題。 那個老闆和老闆娘，應該是（摸摸腦袋）怪怪的。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 316, "r": "攤販老闆＋攤販闆娘", "t": "誒 誒 誒 誒 誒！！！！", "d": "（聽到木匠先生的話）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 317, "r": "攤販老闆", "t": "我們聽到囉！沒禮貌 阿你不買，就不要買，不要來這裡鬧嗎～", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 318, "r": "木匠先生", "t": "老闆真的很抱歉，麻煩你示範一下，要怎麼拿到手套？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 318, "r": "木匠先生", "t": "我們沒有學過魔術，實在不知道要怎麼在2D的牆， 拿一個手套出來", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 318, "r": "木匠先生", "t": "（看看台下）大家，都不知道吧！ 麻煩示範一下。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 319, "r": "攤販闆娘", "t": "你.....處理一下，沒看過這麼刁鑽的客人耶！", "d": "（拍拍老闆）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 320, "r": "攤販老闆", "t": "是不是就說了 喜歡，就自己拿咩！（手打破紙牆，拿出手套） 有沒有，拿去啦", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 321, "r": "攤販闆娘", "t": "很難嗎！！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 322, "r": "小敏", "t": "哇！！！真的有耶", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 323, "r": "攤販老闆", "t": "不喜歡是不是（抽回小敏手中的手套，放回去）", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 323, "r": "攤販老闆", "t": "這個勒（戳另一個位子的手套，並遞給小敏）", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 4, "i": 324, "r": "攤販闆娘", "t": "來，這個20元", "d": "（走向兩位，伸手要錢）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 325, "r": "木匠先生", "t": "不是我要的，是他 我沒有錢", "d": "（看向小敏）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 326, "r": "攤販闆娘", "t": "來，付現、LinePay還是刷卡", "d": "（轉身給小敏）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 327, "r": "小敏", "t": "老闆……對不起，我只有兩塊錢……", "d": "（翻翻口袋，尷尬地掏出兩枚硬幣）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 328, "r": "攤販闆娘", "t": "什麼？兩塊錢還想買手套？給我回家！", "d": "（嫌棄地撇嘴，拿回套）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 329, "r": "小敏", "t": "等一下，等一下 那……不然這個兩塊錢的毛線？", "d": "（懇求）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 330, "r": "攤販闆娘", "t": "這個啊，來來來 這個賣你兩塊錢啦！", "d": "（戳破毛線區）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 331, "r": "小敏", "t": "謝謝！太好了！", "d": "（接過毛線，如獲至寶）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 332, "r": "攤販闆娘", "t": "唉，弄了半天才賺兩塊錢，連工錢都不夠！", "d": "攤販闆娘＆老闆收拾攤位，邊移動下台 （碎碎念）", "n": "退場仍有台詞", "kind": "mic", "more": false}, {"a": 4, "i": 333, "r": "攤販老闆", "t": "吼，那個維修費都不夠", "d": "（跟闆娘說）", "n": "退場尾音結束，再收兩支攤販麥", "kind": "mic", "more": false}, {"a": 4, "i": 334, "r": "木匠先生", "t": "哇，這個老闆和老闆娘真的.....怪怪的！", "d": "（覺得不可思議地搖搖頭）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 336, "r": "木匠先生", "t": "是在夜市嗎，買東西還玩戳戳樂！", "d": "小敏看著剛買到的毛線", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 337, "r": "小敏", "t": "木匠先生，謝謝你今天陪我逛市集，我要趕快回家了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 338, "r": "木匠先生", "t": "好好好，那.....你自己加油啊", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 339, "r": "小敏", "t": "恩！我要趕快回家了，拜拜！", "d": "（點頭）", "n": "", "kind": "mic", "more": false}, {"a": 4, "i": 340, "r": "本幕結束", "t": "燈暗 轉場影片", "d": "", "n": "確認上一句尾音結束，再收本幕人聲麥", "kind": "end", "more": false}, {"a": 5, "i": 352, "r": "珍媽", "t": "珍珍啊，今晚是我們家最重要的時刻哦～", "d": "珍珍正在鏡子前整理服裝，珍媽在旁幫忙調整 古典背景音樂 （溫柔且充滿期許）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 352, "r": "珍媽", "t": "你啊，要成為宴會中最耀眼的明星，知道嗎？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 354, "r": "珍珍", "t": "我已經是了啦！ 但是我的髮型是不是可以再更高一點啊？", "d": "（傲氣、調整頭髮）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 354, "r": "珍珍", "t": "這邊是不是可以多加幾朵小花？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 356, "r": "珍媽", "t": "多一點點綴當然好啦！ 一定呀要讓大家一眼就看出來，我們家珍珍才是最耀眼的！", "d": "（笑著幫她調整）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 358, "r": "珍珍", "t": "欸？娜娜市長呢？她怎麼還沒有來啊？", "d": "（環顧四周，疑惑地問）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 358, "r": "珍珍", "t": "吼～～～她該不會忘記今天這麼重要的日子了吧？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 360, "r": "珍媽", "t": "哎喲，她怎麼可能忘？ 怕是想要壓我們一頭，讓我們等她出場吧！", "d": "（冷哼一聲，搖搖扇子）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 363, "r": "珍珍", "t": "太過份了吧！ 這麼久不來，搞得我們好像是隨從一樣，真的很煩捏！", "d": "（踩了一下腳，不悅）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 365, "r": "珍媽", "t": "珍珍，你別擔心，今晚我們兩個才是主角！ 你啊，儘管表現得比她更耀眼就好了！", "d": "（拍拍珍珍的手，安撫）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 366, "r": "珍珍", "t": "矮唷，今天寒流來，也太冷了吧！", "d": "（摸摸雙臂）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 367, "r": "珍媽", "t": "小敏！（大聲怒吼） 你怎麼還不去燒柴啊！", "d": "（尋找著小敏）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 368, "r": "小敏", "t": "是，阿姨，我馬上去！", "d": "（聽見吼叫聲，嚇到毛線掉下來）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 369, "r": "珍媽", "t": "每次都要我催！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 370, "r": "旁白", "t": "娜娜市長到！", "d": "", "n": "「娜娜市長到！」先核對報幕為現場或預錄", "kind": "check", "more": false}, {"a": 5, "i": 374, "r": "娜娜市長", "t": "市長娜娜 揭開這夜晚", "d": "(突然，宴會廳大門打開，伴隨著爵士搖滾風格的登場音樂，娜娜市長著華麗禮服、戴著耀眼鑽石登場)", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 375, "r": "娜娜市長", "t": "鑽石閃亮 邁開華麗的步伐", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 376, "r": "娜娜市長", "t": "獨特魅力 女王般氣場", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 377, "r": "娜娜市長", "t": "全場焦點 今晚都被我獨佔", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 379, "r": "娜娜市長", "t": "靠近看 手上這絕美的鑽", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 380, "r": "娜娜市長", "t": "勝過它 恐怕想也不敢想", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 381, "r": "娜娜市長", "t": "多努力獻上手工或詩畫", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 382, "r": "娜娜市長", "t": "哪比得上我財富和名聲", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 384, "r": "娜娜市長", "t": "喔市長娜娜 人稱未加冕的女王", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 385, "r": "娜娜市長", "t": "無論走到哪 散發著光芒", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 386, "r": "娜娜市長", "t": "那驕傲自信彷彿禮物就是自己", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 387, "r": "娜娜市長", "t": "我不屬平凡 無人能相比", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 389, "r": "娜娜市長", "t": "就是我 坐在國王的右邊", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 390, "r": "娜娜市長", "t": "不是夢 而是命定的角色", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 391, "r": "娜娜市長", "t": "眼見為憑我獻上無價的愛", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 392, "r": "娜娜市長", "t": "這份心意永遠無法被超越", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 394, "r": "娜娜市長", "t": "全場屏息 等我獻上", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 395, "r": "娜娜市長", "t": "這份心意 無可比擬", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 396, "r": "娜娜市長", "t": "完美無缺 閃亮如星", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 397, "r": "娜娜市長", "t": "註定是我 坐王右邊", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 399, "r": "娜娜市長", "t": "喔市長娜娜 人稱未加冕的女王", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 400, "r": "娜娜市長", "t": "無論走到哪 散發著光芒", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 401, "r": "娜娜市長", "t": "那驕傲自信彷彿禮物就是自己", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 402, "r": "娜娜市長", "t": "我不屬平凡 無人能相比", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 406, "r": "娜娜市長", "t": "哎呀～抱歉抱歉，來晚啦！ 我啊，可是花了不少時間，確保我進場足夠耀眼，", "d": "(娜娜市長歌舞完畢，優雅地走向珍媽與珍珍) （輕笑掩口）", "n": "歌舞後接白", "kind": "mic", "more": false}, {"a": 5, "i": 406, "r": "娜娜市長", "t": "畢竟這麼重要的日子，怎麼能隨便呢？", "d": "", "n": "歌舞後接白", "kind": "mic", "more": true}, {"a": 5, "i": 407, "r": "珍媽", "t": "哇～娜娜市長，您這個排場真大呀！", "d": "（皮笑肉不笑，反諷）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 407, "r": "珍媽", "t": "不過……都一把年紀了，還跳成這樣，我好怕你喘不過氣哦～", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 408, "r": "娜娜市長", "t": "哎呀～這您就不用操心了， 還不是希望今晚能夠稍微「出眾」一點點～", "d": "（微笑道歉，眼神帶著火花）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 409, "r": "珍珍", "t": "娜娜市長！你這身打扮也太漂亮了吧！ 這個……是鑽石嗎？！", "d": "（盯著娜娜市長的手，驚呼）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 410, "r": "珍媽", "t": "珍～珍～！我們可不能太大驚小怪哦！ 畢竟啊，不管多華麗的衣著", "d": "（連忙拉住珍珍，輕蔑地說）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 410, "r": "珍媽", "t": "到最後還是要看穿的人有沒有那個 「氣～質～嘛～」", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 411, "r": "娜娜市長", "t": "還好不是您穿～", "d": "（臉色微變，隨即恢復微笑）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 411, "r": "娜娜市長", "t": "呵呵……看來，你準備的禮物，應該也是 精 心 挑 選 過的吧？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 412, "r": "珍媽", "t": "市長您可真關心我啊 我帶來的，可是這條來自遙遠東方的高級布料，", "d": "（得意地拿出一個精緻的盒子）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 412, "r": "珍媽", "t": "全世界僅此一條，獨一無二的呢！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 414, "r": "娜娜市長", "t": "你說……這條「窗簾」哦？ 哈哈哈！", "d": "（看了一眼，忍不住笑出聲）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 415, "r": "珍媽", "t": "這塊布料，可是尊貴與高尚的代表 不是人人都懂的！", "d": "（咬牙切齒）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 416, "r": "娜娜市長", "t": "這～～倒是挺有趣的！ 我帶來的這些東西，可能比你這條窗簾更適合國王哦！", "d": "（順手拿出一顆巨大光芒四射的晶體） 閃閃發光音效", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 416, "r": "娜娜市長", "t": "來 人", "d": "", "n": "", "kind": "mic", "more": true, "post": "隨從上寶箱"}, {"a": 5, "i": 417, "r": "珍珍", "t": "哇……這也太漂亮了吧……", "d": "（目瞪口呆）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 418, "r": "娜娜市長", "t": "這可是比黃金還稀有、比珍珠還珍貴的鑽石！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 419, "r": "珍珍", "t": "這個是真的鑽石嗎？", "d": "（目瞪口呆）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 420, "r": "娜娜市長", "t": "當然囉～", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 421, "r": "珍媽", "t": "珍珍啊～～～幾顆玻璃罷了……", "d": "（小聲酸道）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 422, "r": "娜娜市長", "t": "這～你就不懂了 國王啊，可是一位懂得欣賞美的人，", "d": "（揚起頭，自信滿滿）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 422, "r": "娜娜市長", "t": "戴上它，就知道什麼叫做——頂 級！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 424, "r": "娜娜市長", "t": "小敏，你這身 怎麼還是髒兮兮的，這樣怎麼能出門見人啊", "d": "小敏好奇地越走越近", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 425, "r": "珍媽", "t": "唉喔，小敏他不去，你看他這樣，有什麼資格參加宴會", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 426, "r": "娜娜市長", "t": "竟然不讓小敏參加宴會，（故意口氣加重）", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 426, "r": "娜娜市長", "t": "這件事，如果讓 國 王 知 道 了，不知道他會怎麼想？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 427, "r": "珍媽", "t": "小敏～～～想去參加宴會嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 427, "r": "珍媽", "t": "行（大聲），你就去啊！", "d": "小敏，微微的點點頭", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 427, "r": "珍珍", "t": "這樣宴會就有免費的侍女了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 428, "r": "珍媽", "t": "好了，珍珍我們要準備出發了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 430, "r": "娜娜市長", "t": "呵呵呵，這鑽石可真是亮啊！", "d": "珍珍收到指令後，去拿要送給國王的布，一起跟上 △隨從出現，把寶箱帶下場。 （不斷欣賞手上的鑽石）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 432, "r": "珍媽", "t": "啊！", "d": "三人走到舞台邊準備下台，卻碰到「老先生出現」，三人驚呼", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 433, "r": "娜娜市長", "t": "唉唷威呀！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 435, "r": "珍媽", "t": "怎麼又是你啊！", "d": "珍珍被媽媽的聲音嚇到，倒退三步。", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 436, "r": "老先生", "t": "外面真的是太冷了，我可以到你家裡面取取暖嗎", "d": "", "n": "三人在台邊遇到老人", "kind": "mic", "more": false}, {"a": 5, "i": 437, "r": "珍媽", "t": "這裡啊，可是我家，你這個又髒又臭的人，快走吧！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 438, "r": "老先生", "t": "痾", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 439, "r": "珍媽", "t": "走啊！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 440, "r": "老先生", "t": "喔.....好吧！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 442, "r": "小敏", "t": "阿姨，他只不過是想進來取個暖 讓他進來吧！", "d": "小敏忍不住地從後方衝出來", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 443, "r": "珍媽", "t": "不是.....你在這邊多嘴 這裡是我家，可不是收留流浪漢的地方", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 444, "r": "娜娜市長", "t": "哎呀、哎呀，我們時間不多了，我們還趕著去宴會呢", "d": "（出來打圓場）", "n": "接著珍媽還有退場台詞", "kind": "mic", "more": false}, {"a": 5, "i": 445, "r": "珍媽", "t": "不就是你遲到嗎？還說這種話....", "d": "（跟著娜娜市長下台，嘴吧仍然碎碎念）", "n": "下台仍有台詞", "kind": "mic", "more": false}, {"a": 5, "i": 446, "r": "珍珍", "t": "小敏，不要讓他進到我們家裡！ 我警告你！", "d": "（轉身對小敏說）", "n": "珍珍退場後收麥，留意門外老先生", "kind": "mic", "more": false}, {"a": 5, "i": 448, "r": "小敏", "t": "怎麼辦啊，他.....他需要幫助啊 可是，阿姨說不能讓他進來", "d": "珍珍說完，走進後台，小敏聽完不斷猶豫著", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 448, "r": "小敏", "t": "但是外面真的很冷耶！！怎麼辦啊？", "d": "", "n": "", "kind": "mic", "more": true, "post": "小敏想了想，突然想到一個辦法"}, {"a": 5, "i": 449, "r": "小敏", "t": "有了，手套！對，手套", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 451, "r": "小敏", "t": "老先生、老先生，你在哪啊", "d": "小敏跑去拿手套後，並衝到門外去找老先生 戶外音效（寒冷）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 452, "r": "老先生", "t": "好冷啊....呼", "d": "", "n": "門外回話", "kind": "mic", "more": false}, {"a": 5, "i": 453, "r": "小敏", "t": "跑去哪裡啊.....老先生！", "d": "（四處尋找著）", "n": "", "kind": "mic", "more": false, "post": "四處張望"}, {"a": 5, "i": 454, "r": "小敏", "t": "噢！我終於找到你了！原來你在這裡啊 這個手套給你", "d": "（跑到老先生旁邊）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 455, "r": "老先生", "t": "給我的？", "d": "（懷疑的問）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 456, "r": "小敏", "t": "恩，你趕快戴起來吧！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 457, "r": "老先生", "t": "好，謝謝你啊", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 458, "r": "小敏", "t": "其實……我今天下午就想給你了。 但是……因為我的錢不夠，所以花了一點時間。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 458, "r": "小敏", "t": "怎麼樣？戴起來有溫暖一點了嗎？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 459, "r": "老先生", "t": "有！有！溫暖許多了！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 460, "r": "小敏", "t": "外面真的好冷。啊！你要不要到我們家坐一下？我們家很溫暖的喔。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 461, "r": "老先生", "t": "啊？這……這不太好吧？我會不會害你被你的阿姨罵啊？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 462, "r": "小敏", "t": "噢，不會的，沒關係。你小心喔。", "d": "（邊帶老人走到桌椅前，坐下）", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 462, "r": "小敏", "t": "他們啊，都去參加宴會了啦，所以你不用擔心。 開門音效 小心喔，", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 462, "r": "小敏", "t": "跟你說喔，我家燒了很多柴，非常溫暖的，怎麼樣？暖和吧？", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 463, "r": "老先生", "t": "對啊。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 464, "r": "小敏", "t": "來，老先生，你坐在這裡。 我給你倒杯熱茶，應該口渴了吧？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 465, "r": "老先生", "t": "啊，謝謝你啊", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 466, "r": "小敏", "t": "來。 怎麼樣？有溫暖一點了嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 467, "r": "老先生", "t": "哎呀！有你的這雙手套，還有這杯熱茶啊，", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 467, "r": "老先生", "t": "我的身體由裡到外的都暖和起來了！謝謝你啊！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 468, "r": "小敏", "t": "我再去燒點柴火，家裡就會更溫暖喔。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 469, "r": "老先生", "t": "哎呀不用麻煩了……", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 470, "r": "小敏", "t": "哎呀沒關係啦！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 471, "r": "老先生", "t": "……….（思考） 誒？不對啊，所有的人都去參加宴會了，你怎麼還在這啊？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 472, "r": "小敏", "t": "噢……其實……我也想參加宴會。因為國王說每個人都可以去。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 472, "r": "小敏", "t": "但是……我沒有像阿姨或市長那樣的禮物， 他們的禮物都是最昂貴、最華麗的。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 472, "r": "小敏", "t": "而我……什麼都沒有。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 5, "i": 473, "r": "老先生", "t": "嗯……你真的覺得國王會因為昂貴的鑽石還有華麗的布料而感到快樂嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 474, "r": "小敏", "t": "不然呢？國王這麼富有，應該只喜歡最貴重的東西吧？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 475, "r": "老先生", "t": "孩子啊，讓我來告訴你，禮物的價值不是用金錢來衡量的。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 477, "r": "小敏＋老先生", "t": "到那一天 在國王面前 是怎樣的畫面", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 478, "r": "小敏＋老先生", "t": "雖不起眼 甚至沒人了解", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 479, "r": "小敏＋老先生", "t": "小小禮物 卻是我的一切", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 481, "r": "小敏", "t": "禮物外表 不那麼重要 最重要是心意", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 482, "r": "小敏", "t": "雖看不見 甚至沒人了解", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 483, "r": "小敏", "t": "卻是世上 真正無價之寶", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 485, "r": "老先生", "t": "我不知道這樣算不算是禮物", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 486, "r": "老先生", "t": "只是選擇那一刻去相信付出", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 488, "r": "小敏", "t": "不是每份禮物都會閃閃發亮", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 488, "r": "小敏", "t": "有些藏在善意裡那溫柔模樣", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 490, "r": "老先生", "t": "小小禮物能讓夢想變成真", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 491, "r": "老先生", "t": "因為那是出自你內心真誠", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 492, "r": "老先生", "t": "真正的禮物沒有奢華包裝", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 492, "r": "老先生", "t": "卻讓一切都有光芒", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 494, "r": "小敏＋老先生", "t": "我在這裡 並非因為自己特別", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 494, "r": "小敏＋老先生", "t": "而是相信 平凡也能改變", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 495, "r": "小敏＋老先生", "t": "也許沒人看得見我這份心意", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 495, "r": "小敏＋老先生", "t": "但不代表它沒有意義", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 497, "r": "小敏＋老先生", "t": "我不知道這樣算不算是禮物", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 498, "r": "小敏＋老先生", "t": "只是選擇那一刻去相信付出", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 500, "r": "小敏", "t": "不是每份禮物都會閃閃發亮", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 500, "r": "小敏", "t": "有些藏在善意裡 那溫柔的模樣", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 502, "r": "老先生", "t": "小小禮物能讓夢想變成真(夢想變成真)", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": false}, {"a": 5, "i": 503, "r": "老先生", "t": "因為那是出自你內心真誠", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 504, "r": "老先生", "t": "真正的禮物沒有奢華包裝", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 504, "r": "老先生", "t": "卻讓一切都有光芒", "d": "", "n": "現唱請提前開麥，若用預錄請收現場麥", "kind": "song", "more": true}, {"a": 5, "i": 508, "r": "小敏", "t": "啊，原來真正的禮物是發自內心真誠與憐憫的。", "d": "小敏＋老先生", "n": "對唱後直接接白", "kind": "mic", "more": false}, {"a": 5, "i": 509, "r": "老先生", "t": "嗯，你能明白就真是太好了！ 走吧，我們也該出發去宴會了", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 510, "r": "小敏", "t": "我……我還是不要去好了。我沒有準備禮物啊。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 511, "r": "老先生", "t": "有～～～走吧", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 5, "i": 513, "r": "本幕結束", "t": "幕落／燈暗", "d": "", "n": "確認上一句尾音結束，再收本幕人聲麥", "kind": "end", "more": false}, {"a": 6, "i": 525, "r": "司儀", "t": "歡迎各位貴賓來到皇家聖誕宴會！", "d": "聖誕宴會背景音樂（弦樂）", "n": "弦樂起", "kind": "mic", "more": false}, {"a": 6, "i": 525, "r": "司儀", "t": "今晚國王陛下將親自挑選出最真誠的禮物，並授予至高無上的榮耀", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "讓他坐在國王的右側，共享王宮的一切！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "首先，讓我們歡迎林氏家族！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "帶來的最高級的禮服！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "接著，進場的是陳家牧場！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "帶來純粹高級牛乳！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "再來，歡迎沈家鞋店！帶來頂級皮鞋一雙！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "再接著，歡迎張家飾品店！帶來寶石項鍊！", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 525, "r": "司儀", "t": "再來，歡迎我們的曾夫人！曾夫人所帶來的禮物是……", "d": "", "n": "弦樂起", "kind": "mic", "more": true}, {"a": 6, "i": 531, "r": "曾夫人", "t": "我所準備的可是來自遙遠東方的高級布料， 全世界僅此一條，獨一無二的呀！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 531, "r": "司儀", "t": "謝謝曾夫人！ 再來，歡迎鄭先生！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 532, "r": "鄭先生", "t": "這把椅子可是我親手打造的，它雖然不昂貴，卻承載我的心意，", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 532, "r": "鄭先生", "t": "希望國王陛下坐得舒適。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 533, "r": "徒弟A", "t": "哼！！！！！還不都是我們做的！在那裡講", "d": "(在後面暗自抱怨OS)", "n": "抱怨 OS，先核對現場或播放", "kind": "check", "more": false}, {"a": 6, "i": 534, "r": "司儀", "t": "最後，隆重歡迎我們尊貴的娜娜市長！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 535, "r": "娜娜市長", "t": "我帶來的是世界上最閃亮的鑽石！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 535, "r": "娜娜市長", "t": "來自最精湛的寶石工匠之手，每一顆都代表著無上的權力與尊貴！（笑聲）", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 536, "r": "小敏", "t": "哇，是皇宮誒，也太漂亮了吧。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 537, "r": "老先生", "t": "對呀。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 538, "r": "小敏", "t": "噢，誒，不對啊，我還是不要去好了啦。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 539, "r": "老先生", "t": "都來了，我們就進去吧!", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 540, "r": "小敏", "t": "因為……我沒有準備禮物啊。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 541, "r": "老先生", "t": "不用擔心，你已經準備好禮物了。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 542, "r": "小敏", "t": "我？我沒有啊。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 543, "r": "老先生", "t": "相信我，你有帶禮物了。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 544, "r": "老先生 → 國王", "t": "老先生現場換裝變國王 換裝音樂", "d": "", "n": "換裝期間暫收老先生麥，國王開口前復開同一支", "kind": "change", "more": false}, {"a": 6, "i": 545, "r": "小敏", "t": "他們拿……老先生，你……你是國王？！", "d": "", "n": "老人換裝中，注意衣物摩擦", "kind": "mic", "more": false}, {"a": 6, "i": 546, "r": "眾人", "t": "國王來了", "d": "", "n": "「國王來了」依彩排指定的群眾麥收音", "kind": "check", "more": false}, {"a": 6, "i": 547, "r": "徒弟A", "t": "好帥氣喔！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 548, "r": "牧場代表", "t": "國王！國王！你選好禮物了嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 549, "r": "國王", "t": "嗯，先讓我看看大家帶來了什麼樣的禮物。", "d": "", "n": "國王沿用老先生的麥，換裝後記得恢復收音", "kind": "mic", "more": false}, {"a": 6, "i": 551, "r": "國王", "t": "哇！好華麗的禮服啊，穿著他，走路都有風。", "d": "國王走進每一位巡視他們帶來的禮物", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 552, "r": "國王", "t": "噢，這海狗皮製作的皮鞋，穿四十年也不會壞吧。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 553, "r": "國王", "t": "誒，曾夫人，那這個是……", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 554, "r": "曾夫人", "t": "國王陛下，這個可是我特別從遙遠東方所帶來的高級布料喔！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 555, "r": "國王", "t": "噢！我相信這塊布料一定很稀有吧。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 556, "r": "曾夫人", "t": "當然！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 557, "r": "國王", "t": "娜娜市長，你的禮物好閃亮呀！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 558, "r": "娜娜市長", "t": "我這個鑽石絕對會讓你全身閃閃發亮！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 559, "r": "國王", "t": "這顆鑽石亮得就像太陽一樣，讓我眼睛都睜不開了。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 560, "r": "鄭先生", "t": "國王陛下，你不覺得我這把椅子很適合放在你王座的右邊嗎？", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 561, "r": "國王", "t": "誒，你的椅子手工非常精緻，確實是香柏木的工藝極品。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 562, "r": "鄭先生", "t": "這可是我親手打造的，你看看這個扶手......。", "d": "(熱情地抓著國王介紹椅子細節)", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 563, "r": "徒弟B", "t": "好啊～功勞都他的，都給他講就好", "d": "", "n": "椅子介紹後插話，留意學徒 B", "kind": "mic", "more": false}, {"a": 6, "i": 564, "r": "國王", "t": "謝謝大家準備了這些禮物。有些人是準備最稀有的，也有最昂貴、最華麗的。", "d": "（往前走幾步）", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 564, "r": "國王", "t": "在這些寶物之中，我已經選出心中最符合真誠與憐憫條件的禮物了。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 564, "r": "國王", "t": "我宣布，那就是——小敏的禮物！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 567, "r": "小敏", "t": "我？！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 568, "r": "珍珍", "t": "國王，你搞錯了吧？ 小敏根本沒有帶禮物來啊！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 569, "r": "國王", "t": "小敏，你過來我這裡。 當我扮成流浪漢露宿街頭時，你不嫌我臭不嫌我髒，", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 569, "r": "國王", "t": "你看見我冷，送我圍巾、又給我手套保暖， 我渴了，還請我喝熱茶。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 569, "r": "國王", "t": "這都是你的真心付出。 你的禮物雖然不是金銀珠寶，", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 569, "r": "國王", "t": "卻是我在這個冬天裡收到最珍貴的禮物了", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 572, "r": "鄭先生", "t": "原來真誠才是最珍貴的啊，比我那些高超手工藝來得重要。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 572, "r": "鄭先生", "t": "看來我必須好好謝謝我的學徒們了。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 573, "r": "娜娜市長", "t": "我帶來這耀眼的東西，卻忘了看身旁人真實的需要。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 573, "r": "娜娜市長", "t": "嗯，有時候一點點溫暖，也可以成為別人生命的亮光。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 574, "r": "珍珍", "t": "最珍貴的不只是禮物，而是還要愛身邊每一個人。", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 574, "r": "珍珍", "t": "小敏！抱歉啊，以前對你太壞了，我們不應該要這樣子的。 抱一下抱一下。", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 575, "r": "阿姨", "t": "誒，小敏，那這塊布呢，阿姨回去幫你做一件新的禮服，", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 575, "r": "阿姨", "t": "這樣啊，明年你就可以穿得漂漂亮亮的和我們一起參加宴會啦！", "d": "", "n": "", "kind": "mic", "more": true}, {"a": 6, "i": 576, "r": "小敏", "t": "謝謝阿姨！", "d": "", "n": "", "kind": "mic", "more": false}, {"a": 6, "i": 577, "r": "國王", "t": "太好了！這是我辦這場宴會最渴望看見的。", "d": "", "n": "留到「聖誕宴會正式開始！」", "kind": "mic", "more": false}, {"a": 6, "i": 577, "r": "國王", "t": "大家都明白了，最珍貴的禮物不是金銀珠寶或是華麗的外表，", "d": "", "n": "留到「聖誕宴會正式開始！」", "kind": "mic", "more": true}, {"a": 6, "i": 577, "r": "國王", "t": "而是看見他人的需要，把愛真實的分享出去。", "d": "", "n": "留到「聖誕宴會正式開始！」", "kind": "mic", "more": true}, {"a": 6, "i": 577, "r": "國王", "t": "我很榮幸為你們感到驕傲！那麼，我現在宣布聖誕宴會正式開始！", "d": "", "n": "留到「聖誕宴會正式開始！」", "kind": "mic", "more": true}, {"a": 6, "i": 582, "r": "皇家宴會", "t": "聽號角伴隨 歌聲多響亮", "d": "《皇家宴會》終曲", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": false}, {"a": 6, "i": 583, "r": "皇家宴會", "t": "看皇家宴會 正閃亮登場", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 584, "r": "皇家宴會", "t": "眾禮之中是誰 閃耀光芒", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 585, "r": "皇家宴會", "t": "愛才是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 587, "r": "皇家宴會", "t": "聽號角伴隨 歌聲多響亮", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 588, "r": "皇家宴會", "t": "看皇家宴會 正閃亮登場", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 589, "r": "皇家宴會", "t": "眾禮之中是誰 閃耀光芒", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 590, "r": "皇家宴會", "t": "愛才是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 592, "r": "皇家宴會", "t": "看不到 摸不著 卻深深感受到", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 593, "r": "皇家宴會", "t": "不自誇 不張狂 不求任何回報", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 594, "r": "皇家宴會", "t": "生命中 最美好的愛", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 595, "r": "皇家宴會", "t": "是無價之寶", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 597, "r": "皇家宴會", "t": "在皇家宴會 歌聲多響亮", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 598, "r": "皇家宴會", "t": "最真誠的心 點燃了盼望", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 599, "r": "皇家宴會", "t": "從心最深處 單純獻上", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 600, "r": "皇家宴會", "t": "那就是真正寶藏", "d": "", "n": "演唱分配未標明，依現唱名單開麥", "kind": "song", "more": true}, {"a": 6, "i": 602, "r": "全劇結束", "t": "終曲結束", "d": "", "n": "確認上一句尾音結束，再收本幕人聲麥", "kind": "end", "more": false}];
+const paths={
+mute:'M3 3l18 18M9 5a3 3 0 016 0v6M9 10v2a3 3 0 003 3M5 10v2a7 7 0 0011 5M19 10v2l-.3 2M12 19v3M9 22h6',
+hold:'M3 12h3l3-8 5 16 3-8h4',
+wait:'M5 3h14M5 21h14M7 3v5l4 4-4 4v5M17 3v5l-4 4 4 4v5',
+idle:'M3 12h18',verify:'M12 3L2 20h20ZM12 9v5m0 3v.1',
+star:'M12 2l3 7 7 .4-5.5 5 2 7-6.5-4-6.5 4 2-7-5.5-5L9 9Z',
+shop:'M4 12v9h16v-9M2 9l3-6h14l3 6c0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0 0 4-5 4-5 0ZM10 21v-6h4v6',
+work:'M13 3l8 8-3 3-3-3-10 10-3-3L12 8 9 5 6 8 4 6l4-3Z',
+gift:'M2 8h20v4H2ZM4 12v9h16v-9M12 8v13M12 8C0 8 6-4 12 8 18-4 24 8 12 8Z',
+crown:'M2 6l5 4 5-7 5 7 5-4-3 11H5ZM6 21h12',
+diamond:'M3 8l4-5h10l4 5-9 13ZM3 8h18M9 8l3 13 3-13-3-5Z',
+
+wave:'M2 10v4m4-8v12M10 2v20m4-15v10m4-13v16m4-11v6',
+mic:'M9 5a3 3 0 016 0v7a3 3 0 01-6 0ZM5 10v2a7 7 0 0014 0v-2M12 19v3M9 22h6',
+settings:'M4 6h7m4 0h5M4 12h2m4 0h10M4 18h10m4 0h2M11 6a2 2 0 104 0 2 2 0 10-4 0M6 12a2 2 0 104 0 2 2 0 10-4 0M14 18a2 2 0 104 0 2 2 0 10-4 0',
+reset:'M3 4v6h6M3 10a9 9 0 119 11 9 9 0 01-8-5',keys:'M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2ZM6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15.5h8',
+full:'M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5',book:'M12 6c-3-2-7-2-10-1v14q6-2 10 1 4-3 10-1V5c-3-1-7-1-10 1v14',search:'M17 10a7 7 0 11-14 0 7 7 0 1114 0M15 15l6 6',target:'M20 12a8 8 0 11-16 0 8 8 0 1116 0M12 2v4m0 12v4M2 12h4m12 0h4M10 12a2 2 0 104 0 2 2 0 10-4 0',
+list:'M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1',hand:'M7 13V6a1.5 1.5 0 013 0v5-7a1.5 1.5 0 013 0v7-6a1.5 1.5 0 013 0v7-4a1.5 1.5 0 013 0v7c0 9-10 8-12 5l-4-6c-1-2 1-3 2-2l2 2Z',
+up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',next:'M6 5l10 7-10 7ZM19 5v14',prev:'M18 5 8 12l10 7ZM5 5v14',right:'M9 6l6 6-6 6',x:'M6 6l12 12M6 18 18 6',tick:'M4 12l5 5L20 6',play:'M6 4l13 8-13 8Z',pause:'M8 5v14M16 5v14',song:'M9 17V5l11-2v12M9 17a3 3 0 11-6 0 3 3 0 116 0M20 15a3 3 0 11-6 0 3 3 0 116 0',end:'M5 5h14v14H5Z'};
+const $=s=>document.getElementById(s),icon=s=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[s]+'"/></svg>', pad=(n,len=3)=>String(n).padStart(len,'0'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
+const names=['動畫開場','廣場慶典','廣場市集','木匠工廠','聖誕市集','宴會前夕','皇家宴會'],act=a=>a?'第'+'〇一二三四五六'[a]+'幕':'開場',starts=names.map((_,a)=>D.findIndex(d=>d.a===a)),nav=document.querySelector('nav'),cues=[],rosters=names.map(()=>new Set()),finished=new Set();
+const shared={'國王':'老先生','鄭先生':'木匠先生','女老闆':'攤販闆娘','男老闆':'攤販老闆','服飾店老闆':'攤販老闆','飾品店老闆':'攤販老闆','徒弟A':'學徒A','徒弟B':'學徒B','火柴徒弟B':'學徒B'};
+const key=r=>shared[r]||r;
+const excluded=new Set(['眾人','牧場代表','司儀']);
+const ids=d=>excluded.has(d.r)?[]:['end','play','change'].includes(d.kind)||d.r==='皇家宴會'?[]:d.r.split('＋');
+D.forEach((d,i)=>{
+ if(!d.more)cues.push(i);
+ if(d.i===198)d.kind='mic';
+ if(excluded.has(d.r)){d.kind='noMic';d.n='本段只跟讀，不需開麥'}
+ d.q=cues.length;d.idx=i;d.roles=ids(d);
+ d.roles.forEach(r=>rosters[d.a].add(r));
+});
+const cue=q=>D[cues[q-1]],actors={'學徒B':'羿銘','市集路人':'欣玫'};
+let cfg={ch:{},font:innerWidth<620?19:innerWidth>1550?26:22},idx=-1,scene=-1,anchor=0;
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('glorycue-2026-1')||'{}'))}catch{}
+const save=()=>{try{localStorage.setItem('glorycue-2026-1',JSON.stringify(cfg));return true}catch{return false}};
+const channel=r=>cfg.ch[key(r)]?'CH'+cfg.ch[key(r)]:'';
+function channelText(d){return d.roles.some(channel)?d.roles.map(r=>channel(r)||'CH —').join(' / '):''}
+const cast={
+珍媽:['#ffbb77','#51273a','bun','pearls'],
+珍珍:['#ff93cd','#7f3d58','twins','bow'],
+小敏:['#74d8ff','#392a37','bob','clip'],
+老先生:['#bfccff','#ebe1d8','old','beard'],
+國王:['#ffe37a','#ebe1d8','old','royal'],
+木匠先生:['#ffb26f','#612f20','short','worker'],
+學徒A:['#8be998','#493441','curl','cap'],
+學徒B:['#deabff','#a04925','spike','freckle'],
+
+火柴徒弟B:['#a6e480','#984024','spike','cap'],
+飾品店老闆:['#c6a0ff','#54265b','long','jewel'],
+市集路人:['#fff180','#a25430','bob','specs'],
+服飾店老闆:['#ffaaa0','#523025','curl','specs'],
+男老闆:['#7bcdff','#493b3c','short','moustache'],
+女老闆:['#ffbfe3','#7f433a','bun','flower'],
+攤販老闆:['#bdabff','#532722','curl','chef'],
+攤販闆娘:['#ff91a8','#2d2235','twins','flower'],
+娜娜市長:['#d398ff','#eb9e44','long','tiara'],
+旁白:['#90e8ce','#213c60','bob','headphones'],
+動畫旁白:['#90e8ce','#213c60','bob','headphones'],
+司儀:['#7df4d3','#372635','short','tux'],
+曾夫人:['#ffbb77','#51273a','bun','fancy'],
+鄭先生:['#ffa394','#612f20','short','moustache'],
+徒弟A:['#8be998','#493441','curl','cap'],
+徒弟B:['#afacf9','#a04925','spike','freckle'],
+牧場代表:['#d7f284','#533323','short','straw'],
+阿姨:['#ffd4b5','#51273a','bun','specs'],
+眾人:['#e3e9fb','#293c5a','short','group']
+};
+const layers={
+ bun:'<circle cx="24" cy="10" r="9"/><path d="M7 30V21a17 15 0 0134 0v9Z"/>',
+ twins:'<circle cx="10" cy="19" r="9"/><circle cx="38" cy="19" r="9"/><path d="M7 15Q9 38 3 40Q17 41 15 17M41 15Q39 38 45 40Q31 41 33 17"/>',
+ long:'<path d="M4 40Q9 31 7 21C7-1 41-1 41 21Q39 31 44 40Z"/>',
+ bob:'<rect x="7" y="6" width="34" height="32" rx="14"/>',
+ old:'<circle cx="11" cy="20" r="7"/><circle cx="37" cy="20" r="7"/>'
+};
+const fringes={
+ spike:'M9 25L6 13l6 1-2-7 7 3 5-8 3 7 9-4-1 6 9-1-4 14-5-8-6 4-1-5-11 5-2-3Z',
+ twins:'M9 25C3 1 44-4 39 25L33 17l-2 4-4-5-1 4-10-1-1-4Z',
+ old:'M9 23Q7 8 24 7T39 23L35 19Q35 14 25 14T13 19Z',
+ short:'M9 26Q1 8 20 6L33 4l-1 4q11 0 7 17l-6-9q-10 5-20 2Z',
+ curl:'M8 25Q0 16 8 14Q6 5 16 8Q19 0 25 6Q34 0 35 10Q46 12 39 25L34 18Q31 22 25 17Q20 22 17 17Q16 21 12 19Z',
+ bob:'M8 28Q4 6 24 6T40 28L36 19l-5 1-1-6-2 6H14l-2 6Z',
+ long:'M8 28Q3 5 24 5Q43 5 40 28Q37 21 28 14Q21 21 12 21Z',
+ bun:'M8 25Q4 7 24 7T40 24Q34 22 29 14Q23 20 12 21Z'
+};
+const beard='<path d="M10 26Q13 46 24 44Q35 46 38 26L29 32H19Z" fill="#f5ece4"/><path d="M18 29q6-4 12 0" stroke="#e4d8ce" stroke-width="3"/>';
+const mustache='<path d="M24 28q-5-2-9 4 6 2 9-1 4 3 9 1-4-6-9-4" fill="#5c3025"/>';
+const crown='<path d="M12 15L10 5l8 4 6-8 6 8 8-4-2 10Z" fill="#ffcf4b" stroke="#955617" stroke-width="1"/><path d="M21 10l3-4 3 4-3 3Z" fill="#bd3463"/>';
+const ornaments={
+ royal:beard+crown,beard,
+ pearls:'<g fill="white"><circle cx="10" cy="31" r="2.3"/><circle cx="38" cy="31" r="2.3"/><path d="M17 39q7 8 14 0" stroke="white" stroke-dasharray="1 3" stroke-width="3" fill="none"/></g>',
+ bow:'<path d="M15 10Q0-2 6 14Q2 22 15 14Q26 22 23 12Q26 0 15 10" fill="#ef4c83"/><circle cx="15" cy="12" r="3" fill="#ffd6df"/>',
+ clip:'<path d="M31 12l6 5M30 16l4 4" stroke="#69ddff" stroke-width="2.6"/>',
+ flower:'<g fill="#ff7885"><circle cx="12" cy="10" r="4"/><circle cx="12" cy="18" r="4"/><circle cx="8" cy="14" r="4"/><circle cx="16" cy="14" r="4"/></g><circle cx="12" cy="14" r="3" fill="#ffdb55"/>',
+ freckle:'<path d="M15 28h.3m2 1h.3m13 0h.3m2-1h.3" stroke="#a85535" stroke-width="1.7"/>',
+ moustache:mustache,worker:mustache+'<path d="M7 18q2-15 17-15t17 15Z" fill="#d57a27"/><rect x="5" y="15" width="38" height="5" rx="2" fill="#ffc455"/>',
+ chef:mustache+'<path d="M9 17C0 15 3 4 13 7Q23-4 33 6C46 4 46 17 38 17L38 20H10Z" fill="#fff9ee"/>',
+ tux:'<path d="M16 47V37L24 42L32 37V47L24 44Z" fill="#14263a"/>',
+ specs:'<g fill="none" stroke="#4d3144" stroke-width="1.8"><circle cx="17" cy="25" r="5"/><circle cx="31" cy="25" r="5"/><path d="M22 25h4"/></g>',
+ straw:'<path d="M10 16L16 5H32L38 16Z" fill="#e3ae50"/><path d="M12 14h24" stroke="#99422e" stroke-width="4"/><ellipse cx="24" cy="17" rx="22" ry="3" fill="#ffdd82"/>',
+ cap:'<path d="M7 17Q7 4 24 4Q39 4 40 17Z" fill="currentColor"/><path d="M5 17Q12 12 31 16L16 21H6Z" fill="#235c48"/>',
+ jewel:'<path d="M9 29L6 34l3 4 3-4ZM39 29L36 34l3 4 3-4Z" fill="#78f6f4"/><path d="M20 12l4-5 4 5-4 6Z" fill="#e8aeff"/>',
+ fancy:'<path d="M8 15Q5 7 26 3Q39 2 38 14L44 17Q29 20 4 18Z" fill="#b74662"/><path d="M35 12L42 2" stroke="white" stroke-width="3"/>',
+ tiara:crown,headphones:'<path d="M6 24Q5 6 24 6T42 24M40 23Q44 35 29 34" stroke="#324c74" stroke-width="3" fill="none"/><path d="M7 22v6M41 22v6" stroke="#79fdcb" stroke-width="6"/>'
+};
+function hue(r){if(r!=='國王')r=key(r);return cast[r]?.[0]||'#d7c7ff'}
+function portrait(r){
+ if(r!=='國王')r=key(r);const style=cast[r];if(!style)return '';
+ const [color,hair,cut,hat]=style;
+ if(hat==='group')return '<span class="crowd">'+portrait('珍珍')+portrait('司儀')+'</span>';
+ return '<svg class="avatar" aria-hidden="true" viewBox="0 0 48 48" style="color:'+color+'"><circle cx="24" cy="24" r="24" fill="currentColor"/><circle cx="24" cy="24" r="24" fill="#14182c" opacity=".45"/><g fill="'+hair+'">'+(layers[cut]||'')+'</g><path d="M5 49q1-13 19-13t19 13" fill="currentColor"/><rect x="19" y="31" width="10" height="10" rx="5" fill="#efac81"/><path d="M11 24h26" stroke="#ffb789" stroke-width="9"/><rect x="10" y="9" width="28" height="29" rx="14" fill="#ffcc9f"/><path fill="'+hair+'" d="'+fringes[cut]+'"/><path d="M17 24v1.8M31 24v1.8" stroke="#371f31" stroke-width="3"/><path d="M14 29h3m14 0h3" stroke="#f99787" stroke-width="2.4"/><path d="M21 31q3 3 6 0" stroke="#9c4838" stroke-width="1.5" fill="none"/>'+ornaments[hat]+'</svg>'
+}
+function face(d){
+ let people=['play','noMic'].includes(d.kind)?[d.r]:d.kind==='change'?['國王']:d.roles;
+ return people.length?'<span class="faces">'+people.map(portrait).join('')+'</span>':icon(glyph(d));
+}
+// One switch per script role. A speech turn can include multiple screen lines.
+const tally=new Map(),ensemble=names.map(()=>new Set()),custom=names.map(()=>new Map());
+for(const item of D){
+ for(const role of item.roles){
+  const r=key(role);
+  ensemble[item.a].add(r);
+  if(!tally.has(r))tally.set(r,0);
+  if(!item.more&&['mic','check'].includes(item.kind))tally.set(r,tally.get(r)+1)
+ }
+}
+const bank=[...tally.keys()].sort((a,b)=>tally.get(b)-tally.get(a));
+const duo=[['珍媽','珍珍','#ffadd7'],['學徒A','學徒B','#acbbff']];
+for(const [left,right] of duo){
+ bank.splice(bank.indexOf(right),1);
+ bank.splice(bank.indexOf(left)+1,0,right);
+}
+const roleName=r=>[r,...Object.keys(shared).filter(alias=>key(alias)===r)].join('／');
+const sceneDefault=(a,r)=>ensemble[a].has(key(r));
+// Inclusive source lines for each entrance. A returning actor starts a new range.
+const stage=[
+ {},
+ {'攤販老闆':[18,70],'學徒B':[19,70],'攤販闆娘':[47,70]},
+ {珍珍:[84,139],珍媽:[84,139],小敏:[91,139],學徒B:[100,111],攤販老闆:[105,111],市集路人:[110,111],老先生:[122,137]},
+ {學徒A:[151,193,198,202],學徒B:[151,193,198,202],木匠先生:[160,243],小敏:[188,243]},
+ {攤販老闆:[256,276,280,294,305,333],攤販闆娘:[256,276,280,294,305,333],木匠先生:[258,339],小敏:[258,339]},
+ {珍珍:[352,446],珍媽:[352,445],小敏:[368,511],娜娜市長:[374,445],老先生:[432,440,452,511],旁白:[370,370]},
+ {曾夫人:[531,601],木匠先生:[532,601],學徒A:[533,601],娜娜市長:[535,601],小敏:[536,601],老先生:[536,543,546,601],學徒B:[563,601],珍珍:[568,601],阿姨:[575,601]}
+];
+// Keep each channel live through the last spoken or assigned sung line in each visit.
+for(const [a,sceneRoles] of stage.entries()){
+ for(const [r,ranges] of Object.entries(sceneRoles)){
+  for(let k=0;k<ranges.length;k+=2){
+   const finish=D.filter(x=>x.a===a&&x.i>=ranges[k]&&x.i<=ranges[k+1]&&x.roles.some(y=>key(y)===r)).at(-1);
+   if(finish)ranges[k+1]=finish.i
+  }
+ }
+}
+function scheduled(d,role){
+ if(!d||d.kind==='end'||!d.a)return false;
+ const a=stage[d.a][key(role)]||[];
+ for(let k=0;k<a.length;k+=2)if(d.i>=a[k]&&d.i<=a[k+1])return true;
+ return false
+}
+function manualOverride(d,r){
+ if(!d)return;
+ const m=custom[d.a].get(key(r));
+ return m&&m.from<=d.idx&&d.idx<m.to?m:undefined
+}
+function present(d,r){
+ if(!d||d.kind==='end'||!d.a)return false;
+ return manualOverride(d,r)?.on??scheduled(d,r)
+}
+function isNew(d,r){return present(d,r)&&(!D[d.idx-1]||D[d.idx-1].a!==d.a||!present(D[d.idx-1],r))}
+function entering(d){return d?bank.filter(r=>isNew(d,r)):[]}
+function leaving(d){const p=D[d.idx-1];return p?.a===d.a?bank.filter(r=>present(p,r)&&!present(d,r)):[]}
+function held(d){return d.kind==='mic'&&d.roles.every(r=>present(d,r)&&!isNew(d,r))}
+// A boundary is the first row with the new mic state. Only cues move earlier.
+function changesAt(step){
+ const f=D[step],prev=D[step-1],pre=[],off=[];
+ if(f&&prev)for(const r of bank){
+  const before=present(prev,r),after=present(f,r);
+  if(before===after||manualOverride(f,r))continue;
+  (after?pre:off).push(r)
+ }
+ return {step,pre,off}
+}
+function forecast(d){
+ const pre=[],off=[];
+ let focus=null;
+ for(let j=d.idx+1;j<D.length;j++){
+  const event=changesAt(j),dist=j-d.idx;
+  if(!focus&&(event.pre.length||event.off.length))focus=event;
+  if(dist<=3)for(const r of event.pre)if(!present(d,r)&&!pre.includes(r))pre.push(r);
+  if(dist<=2)for(const r of event.off)if(present(d,r)&&!off.includes(r))off.push(r);
+  if(focus&&dist>=3)break
+ }
+ return {pre,off,focus}
+}
+let outlook={pre:[],off:[],focus:null};
+function standby(d,r){return outlook.pre.includes(r)}
+function release(d,r){return outlook.off.includes(r)}
+function urgent(d,f){return f&&outlook.focus?.step===f.idx}
+function alertView(d){
+ const e=outlook.focus,bar=$('upcoming');
+ if(!e){
+  bar.className='rest';
+  bar.innerHTML='<div class="when"><b>接下來</b></div><div class="cueBody">'+icon('tick')+'<strong>沒有後續開關麥操作</strong></div>';
+  return
+ }
+ const f=D[e.step],prev=D[e.step-1],distance=e.step-d.idx;
+ const on=e.pre.length>0,off=e.off.length>0;
+ const openSoon=on&&distance<=3,closeSoon=off&&distance<=2;
+ const mode=openSoon&&closeSoon?'both':openSoon?'green':closeSoon?'red':'rest';
+ bar.className=mode;
+ const row=(open,roles,ref)=>{
+  const who=roles.map(r=>showRole(r,ref)),names=roles.map((r,i)=>(channel(r)?channel(r)+' ':'')+who[i]).join('、');
+  const quote=ref.t.replace(/[「」]/g,'').trim();
+  let timing;
+  if(open){
+   timing=ref.roles.some(x=>roles.includes(key(x)))?'在「'+quote.slice(0,18)+(quote.length>18?'…':'')+'」前開麥':ref.kind==='song'?'現唱時在第一拍前開麥':'看出場動作開麥 · '+(ref.d||ref.t).slice(0,23);
+  }else{
+   timing='等「'+(quote.length>20?'…':'')+quote.slice(-20)+'」尾音結束再收';
+  }
+  return '<div class="op '+(open?'in':'out')+'"><span class="faces">'+who.map(portrait).join('')+'</span><div class="cueText"><div class="perform"><b>'+icon(open?'mic':'mute')+(open?'開麥':'收麥')+'</b><strong>'+esc(names)+'</strong></div><div class="timing">'+esc(timing)+'</div></div></div>'
+ };
+ const moment=distance===1?(off&&on?'本句結束時':off?'本句尾音後':'下一句前'):distance+' 句後';
+ const ref=on?f:prev;
+ bar.innerHTML='<div class="when"><b>接下來</b><span>'+moment+'</span></div><div class="cueBody">'+(off&&!(openSoon&&!closeSoon)?row(false,e.off,prev):'')+(on?row(true,e.pre,f):'')+'</div><div class="targetCue">'+act(ref.a)+'<span class="mono">CUE '+pad(ref.q)+'</span></div>';
+}
+const showRole=(r,d)=>r==='老先生'&&d.a===6&&d.i>=544?'國王':r;
+const mutedRoles=d=>d.roles.filter(r=>!present(d,r));
+let filtered=false,prevAct=-1;
+const aliasTag={'木匠先生':'鄭先生','老先生':'國王','學徒A':'徒弟 A','學徒B':'火柴徒弟 B','攤販闆娘':'所有闆娘','攤販老闆':'所有老闆'};
+function drawBank(d){
+ const a=d.a,ending=d.kind==='end'||!a,f=D[d.idx+1],red=urgent(d,f),chosen=bank.filter(r=>present(d,r)),visible=bank.filter(r=>!filtered||sceneDefault(a,r)||present(d,r)||standby(d,r)||release(d,r));
+ $('strips').classList.toggle('limited',filtered);
+ $('filterMix').textContent=filtered?'顯示全部':'只看本幕';
+ $('filterMix').setAttribute('aria-pressed',filtered);
+ $('strips').style.setProperty('--keys',Math.max(1,visible.length));
+ $('tot').textContent=chosen.length;
+ $('mixAct').textContent=act(a);
+ const edits=bank.filter(r=>manualOverride(d,r)).length;
+ $('changed').textContent=edits?'已調整 '+edits:'';
+ $('autoMix').disabled=!custom[a].size||ending;
+ $('strips').innerHTML=visible.map(r=>{
+  const on=present(d,r),override=!!manualOverride(d,r),talk=d.roles.some(x=>key(x)===r),coming=standby(d,r),cut=release(d,r),ch=channel(r),count=tally.get(r);
+  const title=roleName(r)+(actors[r]?'（'+actors[r]+'）':'')+' · 全劇 '+count+' 段'+(ch?' · '+ch:'')+(override?' · 已手動調整':'')+(cut?' · 尾音後收麥':coming?' · 預備開麥':talk?' · 發言中':'')+(ending?' · 無須開麥':' · 點按改為 '+(on?'OFF':'ON'));
+  const pair=duo.find(([left,right])=>visible.includes(left)&&visible.includes(right)&&(r===left||r===right));
+  const side=!pair?'':pair[0]===r?'pairLeft ':'pairRight ';
+  return '<button class="strip '+side+(on?'lit ':'')+(talk?'talk ':'')+(coming?'coming ':cut?'release ':'')+(override?'adjust ':'')+'" style="--who:'+hue(r)+';--pair:'+(pair?pair[2]:'transparent')+'" title="'+title+'" aria-label="'+title+'" data-who="'+r+'" aria-pressed="'+on+'" '+(ending?'disabled':'')+'><span class="meter"></span><span class="cap'+(ch?' setCH':'')+'">'+(ch||count+' 段')+'</span>'+portrait(showRole(r,d))+'<span class="keyName">'+r+(aliasTag[r]?'<small>'+aliasTag[r]+'</small>':'')+'</span><span class="keyLed">'+(cut?'待收':on?'ON':coming?'待開':'OFF')+'</span></button>'
+ }).join('')||'<div class="empty">開場為預錄旁白，未指定現場麥克風。</div>';
+ if(prevAct!==a){$('strips').scrollLeft=0;prevAct=a}
+ const relevant=bank.filter(r=>sceneDefault(a,r)||present(d,r)||standby(d,r)||release(d,r));
+ $('miclist').innerHTML=relevant.map(r=>{
+  let on=present(d,r),current=d.roles.some(x=>key(x)===r),up=standby(d,r);
+  let flag=release(d,r)?'預備收麥':up?'預備開麥':!on?'OFF':current?'說話中':isNew(d,r)?'出場開麥':'在台留麥';
+  const x=showRole(r,d);
+  return '<div class="minfo '+(up?'incoming':flag==='預備收麥'?'ready':!on?'idle':current||isNew(d,r)?'go':'hold')+'" style="--who:'+hue(x)+'">'+portrait(x)+'<span class="mono">'+(channel(r)||'CH —')+'</span><strong>'+x+'</strong><span class="space"></span><em>'+icon(up?'mic':!on||release(d,r)?'mute':'mic')+flag+'</em></div>'
+ }).join('')||'<div class="empty">動畫旁白為預錄。</div>';
+ $('miclist').scrollTop=0;
+}
+function redrawMixer(r){
+ const sc=$('scroller').scrollTop,at=voice.cursor,sx=$('strips').scrollLeft;
+ go(idx,true);voice.cursor=at;paint(at);$('scroller').scrollTop=sc;
+ if(r){$('strips').scrollLeft=sx;$('strips').querySelector('[data-who="'+r+'"]')?.focus({preventScroll:true})}
+}
+$('strips').onclick=e=>{
+ const b=e.target.closest('button[data-who]');if(!b||D[idx].kind==='end')return;
+ let r=b.dataset.who,a=scene;
+ if(manualOverride(D[idx],r))custom[a].delete(r);
+ else{
+  const base=scheduled(D[idx],r);
+  let to=idx+1;
+  while(to<D.length&&D[to].a===a&&D[to].kind!=='end'&&scheduled(D[to],r)===base)to++;
+  custom[a].set(r,{from:idx,to,on:!base});
+ }
+ redrawMixer(r)
+};
+$('autoMix').onclick=()=>{custom[scene].clear();redrawMixer()};
+$('filterMix').onclick=()=>{filtered=!filtered;drawBank(D[idx]);$('strips').scrollLeft=0;center()};
+$('mixInfo').onclick=()=>show('Mixer · 演員開麥提示','<p>綠色 ON 表示已到開麥時機。灰色 OFF 表示尚未出場或已離台。比上版提前兩句預告。綠色「待開」在出場前三句亮起，紅色「待收」在收麥前兩句亮起。待收時仍在 ON 數內，請等最後一句尾音結束才關閉。每按一次下一句算一段。上方只顯示最近一次操作，其他接近的開關麥提示仍會在演員鍵上亮起。正常輪流接話只移動白框，不影響其他人留麥。</p><p>有出場指示時依走位安排，未標明時按首次對白推估。同一次出場的連續對白及指定演唱期間保持開麥。未指定演唱者的合唱請依現場名單操作。點鍵可手動覆蓋到該角色下一次進出場，再點即還原。</p><p>開場旁白使用錄音，幕末收麥。眾人、牧場代表、司儀只跟讀，不配麥。旁白及 OS 的收音方式需排練確認。換裝時暫收，國王出場再開。此頁只顯示提示，不控制混音器。</p><p>先按發言段數排序，再將珍珍移到珍媽旁、學徒 B 移到學徒 A 旁。兩組各自相鄰，開關和通道仍然獨立。一次發言拆行只計一次，合說各計一段，歌詞及預錄動畫不計。設定 CH 後按鍵上方改顯示通道，指向按鍵仍可看段數。</p><p>以下用斜線標示共用同一支麥的角色。台詞顯示原角色名，按鍵、頭像及通道依兼角合併。</p><h3>按鍵順序與發言段數</h3>'+bank.map((r,i)=>'<div class="minfo" style="--who:'+hue(r)+'"><span class="mono">'+pad(i+1,2)+'</span>'+portrait(r)+'<strong>'+roleName(r)+'</strong><div class="space"></div>'+tally.get(r)+' 段</div>').join(''));
+const endOf=a=>(starts[a+1]??D.length)-1;
+nav.innerHTML=names.map((s,a)=>'<button title="'+act(a)+' · '+s+'（'+a+'）" onclick="go('+starts[a]+')">'+(a?icon(['','star','shop','work','gift','diamond','crown'][a])+'<span class="mono">'+pad(a,2)+'</span>'+s:icon('play')+'開場')+'</button>').join('');
+const flags={noMic:'免麥',play:'預錄',check:'核對',song:'演唱',change:'換裝',end:'轉場',mic:'開麥'};
+function label(d){return d.kind==='change'?'老先生':d.r}
+function action(d,next=false){
+ let verb=flags[d.kind];
+ if(d.kind==='mic')verb=mutedRoles(d).length?'檢查 OFF':next?(held(d)?'接話':'出場'):(held(d)?'保持開麥':'開麥'); let ch=channelText(d);
+ return '<b>'+verb+'</b>'+(ch?'<span class="mono">'+ch+'</span>':'')+'<span>'+label(d)+'</span>'
+}
+function color(d){if(d.kind==='noMic')return 'nomicrophone';return ['end','change'].includes(d.kind)?'cut':['song','play'].includes(d.kind)?'music':d.kind==='check'?'verify':held(d)?'hold':'open'}
+function glyph(d){return ({nomicrophone:'book',cut:'mute',verify:'verify',music:d.kind==='song'?'song':'play',hold:'hold',open:'mic'})[color(d)]}
+function fillScene(a){
+ scene=a;Array.from(nav.children).forEach((b,i)=>{b.classList.toggle('active',i===a);b.setAttribute('aria-pressed',i===a)});
+ let b=nav.children[a];nav.scrollLeft=b.offsetLeft-nav.offsetLeft-nav.clientWidth/2+b.offsetWidth/2;
+ $('scene').textContent=act(a)+' · '+names[a];
+ $('script').innerHTML=D.slice(starts[a],endOf(a)+1).map(d=>'<button tabindex="-1" class="row" style="--who:'+hue(d.r)+'" id="r'+d.idx+'" onclick="go('+d.idx+')" title="定位到 Cue '+pad(d.q)+'"><span class="mono">'+(d.more?'···':pad(d.q))+'</span><span class="role">'+face(d)+d.r+'</span><span class="words">'+(d.d?'<small>'+esc(d.d)+'</small>':'')+'<span class="line">'+esc(d.t)+'</span>'+(d.post?'<small>'+esc(d.post)+'</small>':'')+'</span></button>').join('')
+}
+function center(){
+ const box=$('scroller'),el=$('r'+idx);if(!el)return;
+ $('script').style.paddingBlock=Math.round(box.clientHeight/2)+'px';
+ anchor=el.offsetTop-Math.max(4,Math.round((box.clientHeight-el.offsetHeight)*.43));box.scrollTop=anchor;$('locate').hidden=true
+}
+$('scroller').onscroll=()=>{$('locate').hidden=Math.abs($('scroller').scrollTop-anchor)<65};
+function drawDone(){
+ const d=D[idx],ok=finished.has(d.q);
+ $('confirm').innerHTML=icon('tick')+(ok?'已確認':'確認')+'<kbd>Enter</kbd>';
+ $('confirm').title=ok?'取消此 Cue 的確認':'標記此 Cue 已完成，不移動台詞';
+ $('confirm').classList.toggle('ok',ok);$('confirm').setAttribute('aria-pressed',ok)
+}
+function go(n,byVoice=false){
+ if(!Number.isInteger(n)||n<0||n>=D.length)return;
+ if(!byVoice&&voice.mode!=='off')stopVoice('手動','已停止，按 V 可重新啟動語音跟讀');
+ if(idx>=0)$('r'+idx).querySelector('.line').textContent=D[idx].t;
+ voice.cursor=0;
+ idx=n;const d=D[n],a=d.a,next=cue(d.q+1),same=next?.a===a,prev=D[n-1];
+ if(scene!==a)fillScene(a);
+ Array.from($('script').children).forEach((el,j)=>{let z=j+starts[a]-idx;el.className='row '+(z<0?'before':z===0?'current':z===1?'after':'');el.setAttribute('aria-current',z===0?'step':'false')});
+ outlook=forecast(d);
+ paint(0);drawDone();alertView(d);
+ $('nextC').disabled=!next;
+ $('prevC').disabled=d.q===1;$('prev').disabled=idx===0;$('forward').disabled=idx===D.length-1;
+ $('count').innerHTML='CUE <b>'+pad(d.q)+'</b> / '+cues.length;
+ $('position').innerHTML='本場 <b>'+(idx-starts[a]+1)+'</b> / '+(endOf(a)-starts[a]+1)+' 句';
+ $('progress').style.width=(idx+1)/D.length*100+'%';
+ drawBank(d);
+ center();
+}
+function result(d,search=false){
+ return '<button class="queue" style="--who:'+hue(d.r)+'" onclick="jump('+d.idx+')"><span class="mono">'+pad(d.q)+'</span>'+face(d)+'<div class="copy"><strong>'+(search?act(d.a)+' · ':(held(d)?'續開':flags[d.kind])+'　')+d.r+'</strong><small class="truncate">'+esc(d.t)+'</small></div>'+icon('right')+'</button>'
+}
+function jump(i){$('modal').close();go(i)}
+function show(title,html){if(voice.mode!=='off')stopVoice();$('modalTitle').textContent=title;$('body').innerHTML=html;$('modal').showModal();$('body').scrollTop=0}
+$('close').onclick=()=>$('modal').close();
+$('showMics').onclick=()=>show('出場開麥提示',$('miclist').innerHTML);
+$('find').onclick=()=>{
+ show('搜尋劇本','<input id="term" type="search" placeholder="輸入台詞、角色或 Cue 編號" autocomplete="off"><div id="results"></div>');
+ const t=$('term'),norm=s=>s.toLowerCase().replace(/[\s，。！？、…「」～\.]/g,'');
+ t.oninput=()=>{const v=norm(t.value);let found=D.filter(d=>v?/^\d+$/.test(v)?d.q===+v:norm(d.r+d.roles.map(key).join('')+d.t+d.d+d.n+(d.post||'')).includes(v):d.a===scene);
+ $('results').innerHTML=found.map(d=>result(d,true)).join('')||'<div class="empty">找不到相符內容</div>'};
+ t.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();$('results').querySelector('button')?.click()}};t.oninput();t.focus()
+};
+$('keys').onclick=()=>show('GloryCue　/　操作說明', '<p>Mixer 版，出場開麥提示。點台詞可以定位，捲動只會預覽。提示依劇本推算，不會控制混音器。語音跟讀需另行啟動。「接下來」只列最近一次操作。遠期預覽為灰藍底，進入預告範圍後開麥為綠底，收麥為紅底。</p>'+
+[['V','語音選單／停止跟讀'],['空白','手動時下一句，跟讀時停止'],['↓','下一句，並切回手動'],['↑','上一句'],['← / →','上／下一個 Cue，跳過同段續句'],['Enter','確認／取消確認目前 Cue，位置不變'],['0 – 6','開場及第一至六幕'],['/','搜尋角色、台詞、Cue 編號'],['C','回到跟讀位置'],['− / +','調整劇本字級'],['F','全螢幕'],['? / Esc','顯示說明／關閉視窗']].map(a=>'<div class="hint"><kbd>'+a[0]+'</kbd>'+a[1]+'</div>').join('')+'<h3>現場操作</h3><p>珍媽和珍珍相鄰，學徒 A、B 相鄰。各按鍵獨立控制。出場前三句提醒開麥，收麥前兩句提醒，等尾音結束再收。手動調整只維持到此角色下一次進出場，點「本幕重設」還原。待開為綠色，待收為紅色，白框標出發言者。按 i 可查段數。按鍵只作提示，請在實體混音器上操作。</p><p>確認記錄與計時只保留到關閉或重新整理。重新開啟預設在第二幕示範，按 0 從動畫開始。配麥與字級嘗試保存在此瀏覽器。</p><p>依《2026- 最珍貴的禮物.docx》編排，另列換裝、歌曲和收麥提示，Cue 編號獨立於舊版開麥表。</p>');
+const all=bank;
+$('setup').onclick=$('mapping').onclick=()=>{
+ show('配麥設定','<p>依演員實際配麥填寫通道號。空白表示未指派。斜線分隔的角色共用按鍵及通道。眾人、牧場代表、司儀不需配麥。設定只用於畫面提示。</p><form id="form">'+all.map((r,i)=>'<label>'+portrait(r)+'<span>'+roleName(r)+'</span>'+(actors[r]?'（'+actors[r]+'）':'')+'<span class="space"></span><span class="mono muted">CH</span><input aria-label="'+r+'通道" placeholder="—" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" value="'+esc(channel(r).slice(2))+'"></label>').join('')+'<button class="primary" style="width:100%">儲存配麥</button></form>');
+ $('form').onsubmit=e=>{e.preventDefault();$('form').querySelectorAll('input').forEach((input,i)=>cfg.ch[all[i]]=input.value?pad(input.value,2):'');jump(idx);if(!save())show('僅本次有效','此瀏覽器停用本機儲存，配麥僅在本次開啟時有效。')}
+};
+function font(n){cfg.font=Math.max(16,Math.min(36,cfg.font+n));document.documentElement.style.setProperty('--type',cfg.font+'px');$('smaller').disabled=cfg.font===16;$('larger').disabled=cfg.font===36;if(n){save();center()}}
+$('smaller').onclick=()=>font(-2);$('larger').onclick=()=>font(2);
+$('confirm').onclick=()=>{let q=D[idx].q;if(finished.has(q))finished.delete(q);else finished.add(q);drawDone()};
+$('prev').onclick=()=>go(idx-1);$('forward').onclick=()=>go(idx+1);
+$('prevC').onclick=()=>go(cues[D[idx].q-2]);$('nextC').onclick=()=>go(cues[D[idx].q]);
+$('home').onclick=$('locate').onclick=center;
+$('full').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch{show('全螢幕','此視窗無法切換全螢幕，請改用瀏覽器的全螢幕功能。')}};
+let start=0,elapsed=0;
+function tick(){let t=Math.floor((elapsed+(start?Date.now()-start:0))/1000);$('clock').textContent=[Math.floor(t/3600),Math.floor(t/60)%60,t%60].map(x=>pad(x,2)).join(':')}
+function clockUI(){$('timer').innerHTML=icon(start?'pause':'play');$('timer').parentNode.classList.toggle('running',!!start);tick()}
+$('timer').onclick=()=>{if(start){elapsed+=Date.now()-start;start=0}else start=Date.now();clockUI()};
+$('zero').onclick=()=>{start=elapsed=0;clockUI()};setInterval(tick,300);
+window.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.metaKey||e.altKey||e.ctrlKey||e.isComposing||$('modal').open)return;
+ const k=e.key.toLowerCase(),id={v:'speech',' ':voice.mode==='off'?'forward':'speech',arrowdown:'forward',arrowup:'prev',arrowleft:'prevC',arrowright:'nextC',enter:'confirm','/':'find','?':'keys',f:'full',c:'home','+':'larger','=':'larger','-':'smaller'}[k];
+ if(e.target.matches('button:focus-visible')&&['enter',' '].includes(k)&&document.body.classList.contains('tabbing'))return;
+ if(k==='tab')document.body.classList.add('tabbing');
+ if(id){e.preventDefault();if(!e.repeat)$(id).click()}
+ else if(/^[0-6]$/.test(k)){e.preventDefault();go(starts[Number(k)])}
+});
+document.addEventListener('pointerdown',()=>document.body.classList.remove('tabbing'));
+window.addEventListener('resize',center);
+const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+const voice={mode:'off',rec:null,retry:0,timer:0,start:0,cursor:0,token:0,bad:0};
+const aliases={你:'妳',他:'她它牠',小:'曉筱',敏:'閔',珍:'真甄榛',跟:'根',媽:'妈',禮:'礼',國:'国',會:'会',個:'个',為:'为',來:'来',這:'这',還:'还',說:'说',開:'开',點:'点',沒:'没',們:'们',過:'过',聖:'圣',聽:'听',嗎:'吗',對:'对',裡:'里裏',麼:'麽么',準:'准',備:'备',啊:'阿',喔:'哦噢',欸:'誒哎',呃:'ㄜ額',的:'得',再:'在',做:'作',隻:'只'};
+const equiv={};
+for(const [a,list] of Object.entries(aliases))for(const x of list)equiv[x]=a;
+function cleaned(str){
+ let text='',pos=[],depth=0;
+ for(let j=0;j<str.length;j++){
+  const raw=str[j];
+  if('（('.includes(raw)){depth++;continue}
+  if('）)'.includes(raw)){depth=Math.max(0,depth-1);continue}
+  const ch=raw.normalize('NFKC').toLowerCase();
+  if(depth||!/[a-z0-9\u3105-\u312f\u3400-\u9fff]/.test(ch))continue;
+  pos.push(j);text+=equiv[ch]||ch
+ }
+ return {text,pos}
+}
+for(const d of D)d.norm=cleaned(d.t);
+function manual(d){return !d||!['mic','play','check','noMic'].includes(d.kind)}
+function say(state,txt,style=''){
+ $('vs').textContent=state;$('heard').textContent=txt;$('heard').title=txt;$('voicebar').className=style;
+ $('speech').innerHTML=icon(voice.mode==='off'?'wave':'pause')+(voice.mode==='off'?'語音跟讀':'停止跟讀');
+ $('speech').classList.toggle('listening',voice.mode!=='off');
+ $('demo').hidden=voice.mode!=='off';
+ $('forward').querySelector('kbd').textContent=voice.mode==='off'?'Space':'↓';
+ $('forward').title=voice.mode==='off'?'下一句（空白鍵或 ↓）':'停止跟讀並前進一句（↓）';
+ $('speech').title=voice.mode==='off'?'開啟語音跟讀（V）':'停止跟讀（空白鍵或 V）';
+}
+function idle(){say('手動',location.protocol==='http:'&&!window.isSecureContext?'點台詞定位，按「下一句」前進':matchMedia('(pointer:coarse)').matches?'點台詞定位，或按「下一句」':'按空白鍵前進，或啟用語音跟讀')}
+function paint(count){
+ let d=D[idx],node=$('r'+idx)?.querySelector('.line');if(!node)return;
+ let len=d.norm.text.length;
+ const end=count>=len?d.t.length:count?d.norm.pos[count]:0;
+ let tail=d.t.length;
+ if(!manual(d)&&urgent(d,D[idx+1])){
+  const m=d.t.match(/[，。？！、…]\s*(?=[^，。？！、…]{2,9}[！。？「」]*$)/);
+  tail=m?m.index+m[0].length:d.norm.pos[Math.max(0,len-4)];
+ }
+ const from=Math.max(tail??d.t.length,end);
+ node.innerHTML=(end?'<span class="matched">'+esc(d.t.slice(0,end))+'</span>':'')+esc(d.t.slice(end,from))+(from<d.t.length?'<span class="tail">'+esc(d.t.slice(from))+'</span>':'');
+
+}
+function stopVoice(state='手動',txt='已停止跟讀，可用方向鍵繼續',style=''){
+ voice.pending=null;voice.possible=null;voice.rejoined=0;voice.token++;clearTimeout(voice.timer);
+ voice.mode='off';let rec=voice.rec;voice.rec=null;
+ if(rec){rec.onresult=rec.onend=rec.onerror=rec.onstart=null;try{rec.abort()}catch{}}
+ say(state,txt,style);
+}
+function align(input){
+ const s=cleaned(input).text.slice(-48);
+ if(!s.length||manual(D[idx]))return;
+ let target='',places=[];
+ for(let n=idx;n<=idx+2;n++){
+  let d=D[n];if(manual(d)||d.a!==scene)break;
+  const first=n===idx?Math.max(0,voice.cursor-36):0;
+  const last=d.norm.text.length;
+  for(let i=first;i<last;i++){target+=d.norm.text[i];places.push([n,i+1])}
+  if(last<d.norm.text.length)break
+ }
+ // Local alignment rewards consecutive matches and tolerates insertions or omissions.
+ let old=Array(target.length+1).fill(null),hits=[];
+ for(let i=0;i<s.length;i++){
+  let row=[null];
+  for(let j=1;j<=target.length;j++){
+   const same=s[i]===target[j-1],prior=old[j-1],diag=(prior?.score||0)+(same?3:-2),up=(old[j]?.score||0)-3,left=(row[j-1]?.score||0)-3;
+   const score=Math.max(0,diag,up,left);
+   if(!score){row.push(null);continue}
+   let src=score===diag?prior:score===up?old[j]:row[j-1];
+   const hit=same&&score===diag;
+   let cur={score,good:(src?.good||0)+(hit?1:0),cnt:(src?.cnt||0)+1,first:src?.first??j-1};
+   row.push(cur);
+   if(!hit||i<s.length-2)continue;
+   const [n,p]=places[j-1],delta=n-idx,sz=D[n].norm.text.length;
+   if(!delta&&p<=voice.cursor)continue;
+   const ratio=cur.good/cur.cnt;
+   const matchedHere=Math.min(p,j-cur.first);
+   let need=delta===0?2:delta===1?3:6;
+   if(delta===1&&voice.cursor>=D[idx].norm.text.length-1&&sz===2)need=2;
+   if(cur.good<need||ratio<(delta===2?.86:.72)||matchedHere<Math.min(need,sz)||sz<2&&cur.good<5)continue;
+   if(p-matchedHere>(delta===0?voice.cursor+4:3)&&cur.good<6)continue;
+   if(delta>0&&sz===2&&p!==sz)continue;
+   hits.push({n,p,rank:score-delta*3-(s.length-1-i)*4-(p-matchedHere)*.05});
+  }
+  old=row
+ }
+ hits.sort((a,b)=>b.rank-a.rank);
+ const best=hits[0];
+ if(!best)return;
+ if(best.n>idx){
+  const part=D[best.n].norm.text.slice(0,best.p);
+  if(part.length<=5&&D[idx].norm.text.includes(part)&&s.endsWith(part)&&!s.endsWith(D[idx].norm.text.slice(-7)+part))return;
+ }
+ return best
+}
+// Match the end of a recognition hypothesis to nearby dialogue, never across a manual boundary.
+const phrases=[['禮品','禮物'],['大禮','禮物'],['禮品','禮物'],['宴席','宴會'],['媽媽','媽媽'],['咱們','我們'],['為啥','為什麼'],['啥','什麼'],['多謝','謝謝'],['謝啦','謝謝'],['老伯伯','老先生'],['老爺爺','老先生'],['師傅','師父'],['師父','師父'],['快一點','快'],['趕快','快'],['趕緊','快'],['沒問題','沒問題'],['送給','送'],['送啥','送什麼'],['怎樣','怎麼'],['哪裡','哪邊'],['東西','東西'],['聖誕節','聖誕'],['好棒','好棒'],['獨一無二','獨一無二'],['布匹','布料'],['全世界','全世界'],['漂亮','美麗'],['原來如此','原來'],['特別','非常'],['非常','很'],['真的','真'],['這個','這'],['那個','那']];
+const substitutions=phrases.filter(([a,b])=>a!==b).map(([a,b])=>[cleaned(a).text,cleaned(b).text]);
+function comparable(input){
+ const norm=cleaned(input).text;
+ let text='',map=[];
+ for(let i=0;i<norm.length;){
+  const pair=substitutions.find(([w])=>norm.startsWith(w,i));
+  if(pair){const [w,t]=pair;text+=t;for(let j=1;j<=t.length;j++)map.push(i+Math.ceil(j*w.length/t.length));i+=w.length}
+  else{text+=norm[i];map.push(++i)}
+ }
+ return {text,map}
+}
+D.forEach(d=>d.sim=comparable(d.t));
+function candidates(input){
+ let s=comparable(input).text.slice(-72),results=[];
+ if(s.length<2)return results;
+ for(let n=idx;n<=idx+9;n++){
+  let d=D[n];if(manual(d)||d.a!==scene)break;
+  let {text:t,map}=d.sim;
+  if(t.length<2)continue;
+  let old=Array(t.length+1).fill(null),best;
+  for(let i=0;i<s.length;i++){
+   let row=[null];
+   for(let j=1;j<=t.length;j++){
+    let hit=s[i]===t[j-1],diag=(old[j-1]?.score||0)+(hit?3:-1.65),up=(old[j]?.score||0)-1.8,left=(row[j-1]?.score||0)-1.8;
+    let score=Math.max(0,diag,up,left);
+    if(score===0){row.push(null);continue}
+    let src=score===diag?old[j-1]:score===up?old[j]:row[j-1];
+    let equal=hit&&score===diag;
+    let state={score,good:(src?.good||0)+Number(equal),count:(src?.count||0)+1,from:src?.from??i,first:src?.first??j-1};
+    row.push(state);
+    if(!equal||i<s.length-4||state.good<3)continue;
+    let ratio=state.good/state.count;
+    if(ratio<.54)continue;
+    let rank=score-(s.length-1-i)*2.5-Math.min(4,state.first)*.28-(n-idx)*.42;
+    if(!best||rank>best.rank)best={n,p:map[j-1],rank,ratio,good:state.good,from:state.from,until:i,tail:s.length-i-1,raw:s.slice(state.from,i+1)}
+   }
+   old=row
+  }
+  if(best)results.push(best)
+ }
+ return results.sort((a,b)=>b.rank-a.rank)
+}
+function locate(input,final){
+ voice.possible=null;
+ const plain=align(input),pool=candidates(input),top=pool[0],now=Date.now();
+ if(!top)return plain;
+ const gap=top.rank-(pool[1]?.rank??0),delta=top.n-idx;
+ if(delta<=1){
+  if(plain&&plain.n<=idx+1)return plain;
+  if(top.good>=(delta?4:3)&&top.tail<=2&&top.ratio>=.59&&(delta||top.p>voice.cursor)&&gap>1)return top;
+  return plain?.n===idx?plain:null
+ }
+ const prev=voice.pending,prior=prev&&now-prev.time<14000&&prev.n>idx&&top.n>prev.n&&top.n-prev.n<=3&&!prev.raw.endsWith(top.raw);
+ const prefix=comparable(input).text.slice(-72).slice(0,top.from);
+ let earlier=false;
+ if(prefix.length>=4)for(let j=Math.max(idx+1,top.n-3);j<top.n;j++){
+  let t=D[j].sim.text;
+  for(let k=0;k+4<=t.length;k++)if(prefix.includes(t.slice(k,k+4))){earlier=true;break}
+ }
+ const pair=prior||earlier;
+ const clear=gap>3&&top.tail<3;
+ const strong=top.good>=(delta<=3?7:9)&&top.ratio>=.68;
+ const distinctive=top.good>=6&&top.ratio>=.95&&delta<=4&&final;
+ const confirm=pair&&top.good>=4&&top.ratio>=.60;
+ const stable=prev&&prev.n===top.n&&prev.raw!==top.raw&&top.good>prev.good&&now-prev.time<10000;
+ if(clear&&(confirm||distinctive||strong&&(final||stable||top.good>=11))){
+  voice.pending=null;return {...top,rejoin:true}
+ }
+ if(top.good>=4&&top.ratio>=.58&&gap>1.5&&top.tail<=2){
+  voice.possible=top;
+  if(!prev||prev.n!==top.n||top.good>=prev.good)voice.pending={...top,time:now}
+  return
+ }
+ return plain?.n<=idx+1?plain:null
+}
+
+function hear(input,final=false){
+ if(voice.mode==='off'||$('modal').open)return;
+ let hit=locate(input,final),demo=voice.mode==='demo',msg=input.trim().slice(-32);
+ if(!msg)return;
+ if(!hit){
+  if(voice.possible){say('比對中','可能是 '+D[voice.possible.n].r+'，等待後續台詞 · '+msg,'warn');return}
+  if(final&&voice.cursor<D[idx].norm.text.length)voice.bad++;
+  if(voice.cursor>=D[idx].norm.text.length&&!demo)say('等下一句',msg,'active');
+  else if(voice.bad>=2)say('待定位','未對上劇本，請點台詞定位 · '+msg,'warn');
+  else say(demo?'模擬中':'聆聽中',msg,'active');
+  return
+ }
+ voice.bad=0;
+ const skipped=hit.n-idx-1;
+ if(hit.n!==idx){voice.pending=null;go(hit.n,true)}
+ if(skipped>0){voice.rejoined=Date.now()+2200;voice.jumpText='已接回 '+D[idx].r+' · 跳過 '+skipped+' 句'}
+ voice.cursor=hit.p;paint(hit.p);
+ let done=hit.p>=D[idx].norm.text.length;
+ say(voice.rejoined>Date.now()?voice.jumpText:demo?'模擬中':done?'等下一句':'跟讀中',msg,'active');
+ if(done&&manual(D[idx+1])&&!demo)stopVoice('手動段落','接下來是歌曲、換裝或轉場，請按 ↓ 繼續','warn')
+}
+function startDemo(skip=false){
+ $('modal').close();stopVoice();
+ go(D.findIndex(d=>d.i===89));
+ voice.mode='demo';voice.cursor=0;voice.bad=0;
+ const token=voice.token;
+ const sample=skip?['小敏快跟上','好的阿姨','珍珍我跟妳講','全世界就這一條','全世界就這一條獨一無二的唷','哇聽起來也太厲害了吧','我們一定會成為全場的焦點','有一個市集耶','我們快去逛街']:['小敏','小敏快','小敏快跟上','呃好的','呃好的阿姨','對了媽媽','對了媽媽我們家','對了媽媽我們家今年要準備什麼禮物','珍珍我跟你說','珍珍我跟你說今年我可是準備了一條','今年我可是準備了一條來自遙遠東方的高級布料','全世界僅此一條','全世界僅此一條獨一無二的唷'];
+ let step=0;
+ function play(){
+  if(token!==voice.token)return;
+  if(step===sample.length){stopVoice('示範結束','剛才使用模擬文字，未開啟麥克風');return}
+  hear(sample[step++]);voice.timer=setTimeout(play,950)
+ }
+ play()
+}
+const speechErrors={'audio-capture':'找不到可用的麥克風，請檢查系統音訊輸入','not-allowed':'未取得麥克風權限，請檢查瀏覽器及系統設定','service-not-allowed':'此環境未允許語音服務，請改用支援的瀏覽器','language-not-supported':'此語音服務不支援台灣華語','network':'語音服務無法連線，請檢查網路或改用手動模式','aborted':'語音服務已中斷'};
+function listen(){
+ const token=voice.token;
+ if(voice.mode!=='live')return;
+ try{
+  const rec=new SpeechAPI();voice.rec=rec;rec.lang='zh-TW';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=1;
+  const valid=()=>voice.mode==='live'&&token===voice.token&&rec===voice.rec;
+  let history='';
+  rec.onstart=()=>{if(valid())say('聆聽中','請從目前反白的台詞開始說','active')};
+  rec.onresult=e=>{
+   if(!valid())return;
+   voice.retry=0;let interim='';
+   for(let i=e.resultIndex;i<e.results.length;i++){
+    let part=e.results[i][0].transcript;
+    if(e.results[i].isFinal){hear(history+part,true);history=(history+part).slice(-14)}
+    else interim+=part
+   }
+   if(interim)hear(history+interim)
+  };
+  rec.onerror=e=>{if(valid()&&e.error!=='no-speech')stopVoice('已停止',speechErrors[e.error]||'辨識服務發生錯誤，請手動跟讀','warn')};
+  rec.onend=()=>{
+   if(!valid())return;
+   voice.rec=null;
+   if(++voice.retry>3){stopVoice('已停止','未收到語音，請確認輸入後重新啟動','warn');return}
+   say('重新連線','語音服務中斷，可隨時切回手動','warn');
+   voice.timer=setTimeout(listen,650)
+  };
+  rec.start()
+ }catch{stopVoice('已停止','無法開啟語音服務，請確認瀏覽器支援及權限','warn')}
+}
+function startVoice(){
+ $('modal').close();stopVoice();voice.mode='live';voice.retry=0;voice.bad=0;voice.cursor=0;paint(0);center();
+ say('連線中','請在瀏覽器允許使用麥克風','active');listen()
+}
+$('speech').onclick=()=>{
+ if(voice.mode!=='off'){stopVoice();return}
+ const blocked=location.protocol==='http:'&&!window.isSecureContext?'區域網路 HTTP 預覽以手動跟讀及模擬為主。請改用 HTTPS 網址測試語音。':!SpeechAPI?'這個瀏覽器沒有提供語音辨識，請用支援語音辨識的瀏覽器或試用模擬。':manual(D[idx])?'目前為歌曲、換裝或轉場。請手動移到下一段對白再開啟。':'';
+ show('語音跟讀 · 台灣華語','<p>從目前反白的台詞開始。辨識到的字會變綠。會往後比對最多九段，若台詞稍有不同，依關鍵詞與前後順序判斷，沒有把握就等候下一句。提前看提示，綠色開麥，紅色收麥。歌曲、換裝及幕間請手動前進。</p><p>使用瀏覽器預設麥克風。語音可能送至瀏覽器供應商的線上服務處理，請先確認參與者同意。本頁不儲存錄音或逐字稿。極短的單字、重複詞或多人搶話可能無法自動定位，請用 ↓ 補進。</p><p>按空白鍵或再點上方按鈕即停止收音。點台詞、切幕、開設定或切到其他分頁也會停止。</p>'+(blocked?'<p style="color:var(--gold)">'+blocked+'</p>':'<button id="begin" class="primary" style="width:100%">'+icon('mic')+'允許並啟動跟讀</button>')+'<button id="simulate" class="soft" style="width:100%;margin-top:12px">'+icon('play')+'第二幕模擬示範 · 不開麥克風</button>');
+ if($('begin'))$('begin').onclick=startVoice;
+ $('simulate').onclick=startDemo
+};
+$('demo').onclick=()=>startDemo(true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&voice.mode!=='off')stopVoice()});
+window.addEventListener('pagehide',()=>{if(voice.mode!=='off')stopVoice()});
+idle();
+
+font(0);clockUI();go(D.findIndex(d=>d.i===89));
+</script></body></html>
