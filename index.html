@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0f151e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GloryCue"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>GloryCue Mixer 1.5 · 最珍貴的禮物</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0f151e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="GloryCue"><meta name="robots" content="noindex,nofollow"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.webmanifest"><title>GloryCue Mixer 1.7 · 最珍貴的禮物</title>
 <style>
 *{box-sizing:border-box} :root{color-scheme:dark;--bg:#090e15;--surface:#101720;--line:#25303d;--sub:#99aabe;--fg:#f0f5fc;--green:#55edbe;--gold:#ffc775;--side:clamp(315px,28vw,455px);--gap:14px;--type:23px}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 -apple-system,BlinkMacSystemFont,'PingFang TC','Microsoft JhengHei',sans-serif;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
@@ -308,9 +308,21 @@ footer{padding-bottom:env(safe-area-inset-bottom)}
 @media(pointer:coarse){.soft,.primary,.skip{min-width:44px}.time button{width:30px}#forward{min-width:94px}#transport kbd{display:none}#transport .skip span{display:none}}
 @media(max-width:480px){#book .panelhead{white-space:nowrap;gap:4px}#book .panelhead #scene{display:none}#book .panelhead .tools{margin-left:auto}}
 @media(pointer:coarse){#confirm kbd{display:none}}
+#strips .briefRole{display:none}
+@media(max-width:1250px){#strips .fullRole{display:none}#strips .briefRole{display:inline}}
+@media(max-width:749px) and (min-height:540px){
+#strips:not(.limited){display:flex;flex-wrap:wrap;gap:3px}
+#strips:not(.limited) .strip{min-width:0;flex:1 0 calc(14.285% - 3px)}
+#strips:not(.limited) .strip:nth-child(n+8){flex-basis:calc(12.5% - 3px)}
+#strips:not(.limited) .strip .keyName{font-size:clamp(9px,2.7vw,13px)}
+}
+@media(max-width:880px) and (min-width:750px){#strips:not(.limited) .strip .keyName{font-size:10px}}
+@media(max-width:760px) and (orientation:landscape){#strips:not(.limited) .strip .keyName{font-size:1.18vw}}
+#strips .strip[data-who="珍媽"] .keyName small{font-size:clamp(9px,.79vw,12px)}
+@media(max-width:1099px){#strips .strip[data-who="珍媽"] .keyName small{display:none}}
 </style></head>
 <body>
-<header><div class="brand"><i data-i="wave"></i><span>Glory<i>Cue</i></span><sup>MIXER 1.5</sup></div><div class="title">最珍貴的禮物</div><div class="space"></div>
+<header><div class="brand"><i data-i="wave"></i><span>Glory<i>Cue</i></span><sup>MIXER 1.7</sup></div><div class="title">最珍貴的禮物</div><div class="space"></div>
 <button id="speech" title="開啟語音跟讀或停止（V）"></button><div class="time"><button id="timer" title="開始 / 暫停計時"></button><span id="clock">00:00:00</span><button id="zero" title="計時歸零" data-i="reset"></button></div>
 <div class="tools"><button class="icon" id="keys" data-i="keys" title="操作說明與快捷鍵（?）"></button><button id="full" class="icon" data-i="full" title="全螢幕（F）"></button><button id="setup" class="icon" data-i="settings" title="角色與麥克風設定"></button></div></header>
 <nav aria-label="切換場次"></nav>
@@ -353,9 +365,9 @@ up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',next:'M6 5l10 7-10 7ZM19 5v14',prev:'M18 
 const $=s=>document.getElementById(s),icon=s=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[s]+'"/></svg>', pad=(n,len=3)=>String(n).padStart(len,'0'),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i));
 const names=['動畫開場','廣場慶典','廣場市集','木匠工廠','聖誕市集','宴會前夕','皇家宴會'],act=a=>a?'第'+'〇一二三四五六'[a]+'幕':'開場',starts=names.map((_,a)=>D.findIndex(d=>d.a===a)),nav=document.querySelector('nav'),cues=[],rosters=names.map(()=>new Set()),finished=new Set();
-const shared={'國王':'老先生','鄭先生':'木匠先生','女老闆':'攤販闆娘','男老闆':'攤販老闆','服飾店老闆':'攤販老闆','飾品店老闆':'攤販老闆','徒弟A':'學徒A','徒弟B':'學徒B','火柴徒弟B':'學徒B'};
+const shared={'國王':'老先生','鄭先生':'木匠先生','女老闆':'攤販闆娘','男老闆':'攤販老闆','曾夫人':'珍媽','阿姨':'珍媽','牧場代表':'市集路人','徒弟A':'學徒A','徒弟B':'學徒B','火柴徒弟B':'學徒B'};
 const key=r=>shared[r]||r;
-const excluded=new Set(['眾人','牧場代表','司儀']);
+const excluded=new Set(['眾人','司儀']);
 const ids=d=>excluded.has(d.r)?[]:['end','play','change'].includes(d.kind)||d.r==='皇家宴會'?[]:d.r.split('＋');
 D.forEach((d,i)=>{
  if(!d.more)cues.push(i);
@@ -469,12 +481,12 @@ const sceneDefault=(a,r)=>ensemble[a].has(key(r));
 // Inclusive source lines for each entrance. A returning actor starts a new range.
 const stage=[
  {},
- {'攤販老闆':[18,70],'學徒B':[19,70],'攤販闆娘':[47,70]},
- {珍珍:[84,139],珍媽:[84,139],小敏:[91,139],學徒B:[100,111],攤販老闆:[105,111],市集路人:[110,111],老先生:[122,137]},
+ {服飾店老闆:[18,18],飾品店老闆:[20,20],攤販老闆:[46,46],'學徒B':[19,70],'攤販闆娘':[47,70]},
+ {珍珍:[84,139],珍媽:[84,139],小敏:[91,139],學徒B:[100,111],飾品店老闆:[105,107],市集路人:[110,111],老先生:[122,137]},
  {學徒A:[151,193,198,202],學徒B:[151,193,198,202],木匠先生:[160,243],小敏:[188,243]},
  {攤販老闆:[256,276,280,294,305,333],攤販闆娘:[256,276,280,294,305,333],木匠先生:[258,339],小敏:[258,339]},
  {珍珍:[352,446],珍媽:[352,445],小敏:[368,511],娜娜市長:[374,445],老先生:[432,440,452,511],旁白:[370,370]},
- {曾夫人:[531,601],木匠先生:[532,601],學徒A:[533,601],娜娜市長:[535,601],小敏:[536,601],老先生:[536,543,546,601],學徒B:[563,601],珍珍:[568,601],阿姨:[575,601]}
+ {珍媽:[531,601],市集路人:[548,548],木匠先生:[532,601],學徒A:[533,601],娜娜市長:[535,601],小敏:[536,601],老先生:[536,543,546,601],學徒B:[563,601],珍珍:[568,601]}
 ];
 // Keep each channel live through the last spoken or assigned sung line in each visit.
 for(const [a,sceneRoles] of stage.entries()){
@@ -557,10 +569,10 @@ function alertView(d){
  const ref=on?f:prev;
  bar.innerHTML='<div class="when"><b>接下來</b><span>'+moment+'</span></div><div class="cueBody">'+(off&&!(openSoon&&!closeSoon)?row(false,e.off,prev):'')+(on?row(true,e.pre,f):'')+'</div><div class="targetCue">'+act(ref.a)+'<span class="mono">CUE '+pad(ref.q)+'</span></div>';
 }
-const showRole=(r,d)=>r==='老先生'&&d.a===6&&d.i>=544?'國王':r;
+const showRole=(r,d)=>r==='市集路人'&&d.a===6?'牧場代表':r==='老先生'&&d.a===6&&d.i>=544?'國王':r;
 const mutedRoles=d=>d.roles.filter(r=>!present(d,r));
 let filtered=false,prevAct=-1;
-const aliasTag={'木匠先生':'鄭先生','老先生':'國王','學徒A':'徒弟 A','學徒B':'火柴徒弟 B','攤販闆娘':'所有闆娘','攤販老闆':'所有老闆'};
+const aliasTag={'木匠先生':'鄭先生','老先生':'國王','學徒A':'徒弟 A','學徒B':'火柴徒弟 B','攤販闆娘':'所有闆娘','攤販老闆':'男老闆','珍媽':'曾夫人／阿姨','市集路人':'牧場代表'};
 function drawBank(d){
  const a=d.a,ending=d.kind==='end'||!a,f=D[d.idx+1],red=urgent(d,f),chosen=bank.filter(r=>present(d,r)),visible=bank.filter(r=>!filtered||sceneDefault(a,r)||present(d,r)||standby(d,r)||release(d,r));
  $('strips').classList.toggle('limited',filtered);
@@ -575,9 +587,9 @@ function drawBank(d){
  $('strips').innerHTML=visible.map(r=>{
   const on=present(d,r),override=!!manualOverride(d,r),talk=d.roles.some(x=>key(x)===r),coming=standby(d,r),cut=release(d,r),ch=channel(r),count=tally.get(r);
   const title=roleName(r)+(actors[r]?'（'+actors[r]+'）':'')+' · 全劇 '+count+' 段'+(ch?' · '+ch:'')+(override?' · 已手動調整':'')+(cut?' · 尾音後收麥':coming?' · 預備開麥':talk?' · 發言中':'')+(ending?' · 無須開麥':' · 點按改為 '+(on?'OFF':'ON'));
-  const pair=duo.find(([left,right])=>visible.includes(left)&&visible.includes(right)&&(r===left||r===right));
+  const label=r==='市集路人'&&a===6?'牧場代表':r,sub=label==='牧場代表'?'市集路人':aliasTag[r];const pair=duo.find(([left,right])=>visible.includes(left)&&visible.includes(right)&&(r===left||r===right));
   const side=!pair?'':pair[0]===r?'pairLeft ':'pairRight ';
-  return '<button class="strip '+side+(on?'lit ':'')+(talk?'talk ':'')+(coming?'coming ':cut?'release ':'')+(override?'adjust ':'')+'" style="--who:'+hue(r)+';--pair:'+(pair?pair[2]:'transparent')+'" title="'+title+'" aria-label="'+title+'" data-who="'+r+'" aria-pressed="'+on+'" '+(ending?'disabled':'')+'><span class="meter"></span><span class="cap'+(ch?' setCH':'')+'">'+(ch||count+' 段')+'</span>'+portrait(showRole(r,d))+'<span class="keyName">'+r+(aliasTag[r]?'<small>'+aliasTag[r]+'</small>':'')+'</span><span class="keyLed">'+(cut?'待收':on?'ON':coming?'待開':'OFF')+'</span></button>'
+  return '<button class="strip '+side+(on?'lit ':'')+(talk?'talk ':'')+(coming?'coming ':cut?'release ':'')+(override?'adjust ':'')+'" style="--who:'+hue(r)+';--pair:'+(pair?pair[2]:'transparent')+'" title="'+title+'" aria-label="'+title+'" data-who="'+r+'" aria-pressed="'+on+'" '+(ending?'disabled':'')+'><span class="meter"></span><span class="cap'+(ch?' setCH':'')+'">'+(ch||count+' 段')+'</span>'+portrait(showRole(r,d))+'<span class="keyName"><span class="fullRole">'+label+'</span><span class="briefRole">'+(r==='飾品店老闆'?'飾品店':r==='服飾店老闆'?'服飾店':label)+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="keyLed">'+(cut?'待收':on?'ON':coming?'待開':'OFF')+'</span></button>'
  }).join('')||'<div class="empty">開場為預錄旁白，未指定現場麥克風。</div>';
  if(prevAct!==a){$('strips').scrollLeft=0;prevAct=a}
  const relevant=bank.filter(r=>sceneDefault(a,r)||present(d,r)||standby(d,r)||release(d,r));
@@ -608,7 +620,7 @@ $('strips').onclick=e=>{
 };
 $('autoMix').onclick=()=>{custom[scene].clear();redrawMixer()};
 $('filterMix').onclick=()=>{filtered=!filtered;drawBank(D[idx]);$('strips').scrollLeft=0;center()};
-$('mixInfo').onclick=()=>show('Mixer · 演員開麥提示','<p>綠色 ON 表示已到開麥時機。灰色 OFF 表示尚未出場或已離台。比上版提前兩句預告。綠色「待開」在出場前三句亮起，紅色「待收」在收麥前兩句亮起。待收時仍在 ON 數內，請等最後一句尾音結束才關閉。每按一次下一句算一段。上方只顯示最近一次操作，其他接近的開關麥提示仍會在演員鍵上亮起。正常輪流接話只移動白框，不影響其他人留麥。</p><p>有出場指示時依走位安排，未標明時按首次對白推估。同一次出場的連續對白及指定演唱期間保持開麥。未指定演唱者的合唱請依現場名單操作。點鍵可手動覆蓋到該角色下一次進出場，再點即還原。</p><p>開場旁白使用錄音，幕末收麥。眾人、牧場代表、司儀只跟讀，不配麥。旁白及 OS 的收音方式需排練確認。換裝時暫收，國王出場再開。此頁只顯示提示，不控制混音器。</p><p>先按發言段數排序，再將珍珍移到珍媽旁、學徒 B 移到學徒 A 旁。兩組各自相鄰，開關和通道仍然獨立。一次發言拆行只計一次，合說各計一段，歌詞及預錄動畫不計。設定 CH 後按鍵上方改顯示通道，指向按鍵仍可看段數。</p><p>以下用斜線標示共用同一支麥的角色。台詞顯示原角色名，按鍵、頭像及通道依兼角合併。</p><h3>按鍵順序與發言段數</h3>'+bank.map((r,i)=>'<div class="minfo" style="--who:'+hue(r)+'"><span class="mono">'+pad(i+1,2)+'</span>'+portrait(r)+'<strong>'+roleName(r)+'</strong><div class="space"></div>'+tally.get(r)+' 段</div>').join(''));
+$('mixInfo').onclick=()=>show('Mixer · 演員開麥提示','<p>綠色 ON 表示已到開麥時機。灰色 OFF 表示尚未出場或已離台。比上版提前兩句預告。綠色「待開」在出場前三句亮起，紅色「待收」在收麥前兩句亮起。待收時仍在 ON 數內，請等最後一句尾音結束才關閉。每按一次下一句算一段。上方只顯示最近一次操作，其他接近的開關麥提示仍會在演員鍵上亮起。正常輪流接話只移動白框，不影響其他人留麥。</p><p>有出場指示時依走位安排，未標明時按首次對白推估。同一次出場的連續對白及指定演唱期間保持開麥。未指定演唱者的合唱請依現場名單操作。點鍵可手動覆蓋到該角色下一次進出場，再點即還原。</p><p>開場旁白使用錄音，幕末收麥。眾人、司儀只跟讀，不配麥。旁白及 OS 的收音方式需排練確認。換裝時暫收，國王出場再開。此頁只顯示提示，不控制混音器。</p><p>先按發言段數排序，再將珍珍移到珍媽旁、學徒 B 移到學徒 A 旁。兩組各自相鄰，開關和通道仍然獨立。一次發言拆行只計一次，合說各計一段，歌詞及預錄動畫不計。設定 CH 後按鍵上方改顯示通道，指向按鍵仍可看段數。</p><p>以下用斜線標示共用同一支麥的角色。台詞顯示原角色名，按鍵、頭像及通道依兼角合併。</p><h3>按鍵順序與發言段數</h3>'+bank.map((r,i)=>'<div class="minfo" style="--who:'+hue(r)+'"><span class="mono">'+pad(i+1,2)+'</span>'+portrait(r)+'<strong>'+roleName(r)+'</strong><div class="space"></div>'+tally.get(r)+' 段</div>').join(''));
 const endOf=a=>(starts[a+1]??D.length)-1;
 nav.innerHTML=names.map((s,a)=>'<button title="'+act(a)+' · '+s+'（'+a+'）" onclick="go('+starts[a]+')">'+(a?icon(['','star','shop','work','gift','diamond','crown'][a])+'<span class="mono">'+pad(a,2)+'</span>'+s:icon('play')+'開場')+'</button>').join('');
 const flags={noMic:'免麥',play:'預錄',check:'核對',song:'演唱',change:'換裝',end:'轉場',mic:'開麥'};
@@ -674,7 +686,7 @@ $('keys').onclick=()=>show('GloryCue　/　操作說明', '<p>Mixer 版，出場
 [['V','語音選單／停止跟讀'],['空白','手動時下一句，跟讀時停止'],['↓','下一句，並切回手動'],['↑','上一句'],['← / →','上／下一個 Cue，跳過同段續句'],['Enter','確認／取消確認目前 Cue，位置不變'],['0 – 6','開場及第一至六幕'],['/','搜尋角色、台詞、Cue 編號'],['C','回到跟讀位置'],['− / +','調整劇本字級'],['F','全螢幕'],['? / Esc','顯示說明／關閉視窗']].map(a=>'<div class="hint"><kbd>'+a[0]+'</kbd>'+a[1]+'</div>').join('')+'<h3>現場操作</h3><p>珍媽和珍珍相鄰，學徒 A、B 相鄰。各按鍵獨立控制。出場前三句提醒開麥，收麥前兩句提醒，等尾音結束再收。手動調整只維持到此角色下一次進出場，點「本幕重設」還原。待開為綠色，待收為紅色，白框標出發言者。按 i 可查段數。按鍵只作提示，請在實體混音器上操作。</p><p>確認記錄與計時只保留到關閉或重新整理。重新開啟預設在第二幕示範，按 0 從動畫開始。配麥與字級嘗試保存在此瀏覽器。</p><p>依《2026- 最珍貴的禮物.docx》編排，另列換裝、歌曲和收麥提示，Cue 編號獨立於舊版開麥表。</p>');
 const all=bank;
 $('setup').onclick=$('mapping').onclick=()=>{
- show('配麥設定','<p>依演員實際配麥填寫通道號。空白表示未指派。斜線分隔的角色共用按鍵及通道。眾人、牧場代表、司儀不需配麥。設定只用於畫面提示。</p><form id="form">'+all.map((r,i)=>'<label>'+portrait(r)+'<span>'+roleName(r)+'</span>'+(actors[r]?'（'+actors[r]+'）':'')+'<span class="space"></span><span class="mono muted">CH</span><input aria-label="'+r+'通道" placeholder="—" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" value="'+esc(channel(r).slice(2))+'"></label>').join('')+'<button class="primary" style="width:100%">儲存配麥</button></form>');
+ show('配麥設定','<p>依演員實際配麥填寫通道號。空白表示未指派。斜線分隔的角色共用按鍵及通道。眾人、司儀不需配麥。設定只用於畫面提示。</p><form id="form">'+all.map((r,i)=>'<label>'+portrait(r)+'<span>'+roleName(r)+'</span>'+(actors[r]?'（'+actors[r]+'）':'')+'<span class="space"></span><span class="mono muted">CH</span><input aria-label="'+r+'通道" placeholder="—" inputmode="numeric" pattern="[0-9]{1,3}" maxlength="3" value="'+esc(channel(r).slice(2))+'"></label>').join('')+'<button class="primary" style="width:100%">儲存配麥</button></form>');
  $('form').onsubmit=e=>{e.preventDefault();$('form').querySelectorAll('input').forEach((input,i)=>cfg.ch[all[i]]=input.value?pad(input.value,2):'');jump(idx);if(!save())show('僅本次有效','此瀏覽器停用本機儲存，配麥僅在本次開啟時有效。')}
 };
 function font(n){cfg.font=Math.max(16,Math.min(36,cfg.font+n));document.documentElement.style.setProperty('--type',cfg.font+'px');$('smaller').disabled=cfg.font===16;$('larger').disabled=cfg.font===36;if(n){save();center()}}
